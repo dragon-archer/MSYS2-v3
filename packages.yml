@@ -4,6 +4,7 @@ msys2:
     pkgrel: 2
 
 mingw:
+  mingw-w64-binutils:
   mingw-w64-crt:
   mingw-w64-gcc:
     vendored: true
