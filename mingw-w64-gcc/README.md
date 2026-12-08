@@ -1,7 +1,7 @@
 # Vendored `mingw-w64-gcc`
 
-- Based on [GCC for Windows](https://github.com/dragon-archer/gcc-for-windows)
-- Build with latest GCC snapshot (currently 17.0.0-20261206)
+- Based on [GCC for Windows](https://github.com/dragon-archer/gcc-for-windows).
+- Build with latest GCC snapshot (currently 17.0.0-20261206).
 - Adjusted `--with-pkgversion` and `--with-bugurl` to avoid confusion.
 - Defaults to `-march=x86-64-v3` instead of `-march=nocona -msahf`.
 
