@@ -19,7 +19,9 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      matrix: ${{ steps.packages.outputs.matrix }}
+      matrix: ${{ steps.schedule.outputs.matrix }}
+      msys2_sha: ${{ steps.msys2.outputs.commit }}
+      mingw_sha: ${{ steps.mingw.outputs.commit }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,19 +56,18 @@ jobs:
           persist-credentials: false
       - name: Plan package builds
         id: packages
-        env:
-          MSYS2_SHA: ${{ steps.msys2.outputs.commit }}
-          MINGW_SHA: ${{ steps.mingw.outputs.commit }}
         run: /usr/bin/python3 .github/scripts/read-package-list.py >> "${GITHUB_OUTPUT}"
-      - name: Lint planned PKGBUILDs
+      - name: Install makepkg
         if: steps.packages.outputs.matrix != '[]'
+        run: sudo apt-get install -y makepkg
+      - name: Schedule build queues
+        id: schedule
         env:
           BUILD_MATRIX: ${{ steps.packages.outputs.matrix }}
-        run: |
-          sudo apt-get install -y makepkg
-          /usr/bin/python3 .github/scripts/read-package-list.py --lint
+        run: /usr/bin/python3 .github/scripts/read-package-list.py --schedule >> "${GITHUB_OUTPUT}"
 
   build:
+    name: Build ${{ matrix.name }}
     needs: plan
     if: needs.plan.outputs.matrix != '[]'
     runs-on: windows-latest
@@ -79,20 +80,27 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/checkout@v7
+        if: matrix.msys2_paths != ''
         with:
-          repository: ${{ matrix.upstream }}
-          ref: ${{ matrix.upstream_sha }}
-          path: .upstream
-          sparse-checkout: |
-            .ci
-            ${{ matrix.pkgbase }}
+          repository: msys2/MSYS2-packages
+          ref: ${{ needs.plan.outputs.msys2_sha }}
+          path: .upstream/msys2
+          sparse-checkout: ${{ matrix.msys2_paths }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        if: matrix.mingw_paths != ''
+        with:
+          repository: msys2/MINGW-packages
+          ref: ${{ needs.plan.outputs.mingw_sha }}
+          path: .upstream/mingw
+          sparse-checkout: ${{ matrix.mingw_paths }}
           persist-credentials: false
       - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
         env:
           __SETUP_MSYS2_USE_STAGING: 'true'
         with:
-          msystem: ${{ matrix.msystem }}
-          install: base-devel
+          msystem: MSYS
+          install: base-devel jq
           update: true
       - name: Add x86-64-v3 repository
         shell: msys2 {0}
@@ -112,16 +120,14 @@ jobs:
         run: |
           msys2 -c 'pacman --noconfirm -Suuy'
           msys2 -c 'pacman --noconfirm -Suu'
-      - name: Build package
+      - name: Build queue
         shell: msys2 {0}
         env:
-          PKGBASE: ${{ matrix.pkgbase }}
-          VENDORED: ${{ matrix.vendored }}
-          V3_PKGREL: ${{ matrix.pkgrel }}
-        run: bash .github/scripts/build-package.sh "${PKGBASE}" "${VENDORED}"
+          BUILD_QUEUE: ${{ matrix.packages }}
+        run: bash .github/scripts/build-queue.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: pkg-${{ matrix.group }}-${{ matrix.pkgbase }}
+          name: pkg-${{ matrix.name }}
           path: |
             artifacts/packages/*.pkg.tar.zst
             artifacts/packages/*.SRCINFO
@@ -130,7 +136,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: logs-${{ matrix.group }}-${{ matrix.pkgbase }}
+          name: logs-${{ matrix.name }}
           path: artifacts/logs/
           if-no-files-found: ignore
 

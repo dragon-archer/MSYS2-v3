@@ -29,11 +29,11 @@ fi
 cp "${repo_root}/.github/scripts/package-overrides.sh" v3-overrides.sh
 printf '\nsource "${startdir}/v3-overrides.sh"\n' >> PKGBUILD
 if [[ ${mode} == lint ]]; then
-    MAKEPKG_LINT_PKGBUILD=1 makepkg --packagelist >/dev/null
+    MAKEPKG_LINT_PKGBUILD=1 makepkg --printsrcinfo
     exit
 fi
 
-export PKGDEST="${repo_root}/artifacts/packages"
+export PKGDEST="${PKGDEST:-${repo_root}/artifacts/packages}"
 export LOGDEST="${repo_root}/artifacts/logs"
 mkdir -p "${PKGDEST}" "${LOGDEST}"
 makepkg --noconfirm --nocheck --syncdeps --rmdeps --cleanbuild --log
