@@ -1,5 +1,6 @@
-pkgrel+=.v3
+_v3_pkgrel_suffix=.v3${V3_PKGREL:+.${V3_PKGREL}}
+pkgrel+=${_v3_pkgrel_suffix}
 
 lint_pkgrel() {
-  check_pkgrel "${pkgrel%.v3}"
+  check_pkgrel "${pkgrel%"${_v3_pkgrel_suffix}"}"
 }

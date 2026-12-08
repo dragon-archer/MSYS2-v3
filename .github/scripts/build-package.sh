@@ -20,7 +20,8 @@ trap 'cd / && rm -rf -- "${build_dir}"' EXIT
 cp -a "${recipe}/." "${build_dir}/"
 cd "${build_dir}"
 
-bash "${upstream_dir}/.ci/fetch-validpgpkeys.sh"
+bash "${upstream_dir}/.ci/fetch-validpgpkeys.sh" >&2
 cp "${repo_root}/.github/scripts/package-overrides.sh" v3-overrides.sh
 printf '\nsource "${startdir}/v3-overrides.sh"\n' >> PKGBUILD
 makepkg --noconfirm --noprogressbar --nocheck --syncdeps --rmdeps --cleanbuild --log
+makepkg --printsrcinfo > "${PKGDEST}/${pkgbase}.SRCINFO"
