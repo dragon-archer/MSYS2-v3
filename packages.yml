@@ -3,4 +3,6 @@ msys2:
     vendored: true
     pkgrel: 2
 
-mingw: {}
+mingw:
+  mingw-w64-gcc:
+    vendored: true
