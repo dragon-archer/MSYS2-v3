@@ -1,0 +1,39 @@
+From 0da31ea4b92ddd62fccde344a3d9e95fb97b7c0c Mon Sep 17 00:00:00 2001
+From: Zhongteng Gui <dragon-archer@outlook.com>
+Date: Wed, 9 Dec 2026 01:23:24 +0800
+Subject: [PATCH] lto: Initialize fdecoded_options to avoid
+ -Wmaybe-uninitialized [PR129396]
+
+With -march=x86-64-v3, GCC warns that fdecoded_options may be used
+uninitialized in find_and_merge_options, breaking stage 2 of bootstrap.
+The vector is assigned on every path to merge_and_complain.  Initialize
+it to vNULL to avoid the false positive.
+
+	PR bootstrap/129396
+
+gcc/ChangeLog:
+
+	* lto-wrapper.cc (find_and_merge_options): Initialize
+	fdecoded_options to vNULL.
+
+Signed-off-by: Zhongteng Gui <dragon-archer@outlook.com>
+---
+ gcc/lto-wrapper.cc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/gcc/lto-wrapper.cc b/gcc/lto-wrapper.cc
+index 333f0ad1d1d..da9eae8688b 100644
+--- a/gcc/lto-wrapper.cc
++++ b/gcc/lto-wrapper.cc
+@@ -1154,7 +1154,7 @@ find_and_merge_options (int fd, off_t file_offset, const char *prefix,
+   char *fopts;
+   const char *errmsg;
+   int err;
+-  vec<cl_decoded_option> fdecoded_options;
++  vec<cl_decoded_option> fdecoded_options = vNULL;
+ 
+   if (!first)
+     fdecoded_options = *opts;
+-- 
+2.56.1.windows.2
+

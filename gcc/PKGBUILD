@@ -66,7 +66,8 @@ source=(${_url}/${_sourcedir}.tar.xz
         0403-fix-build-pretty-print.patch
         0404-fix-build-opts.patch
         0950-11.2.0-configure-msys2.patch
-        0951-11.2.0-msys2-spec.patch)
+        0951-11.2.0-msys2-spec.patch
+        9901-lto-Initialize-fdecoded_options-to-avoid-Wmaybe-unin.patch)
 sha256sums=('9a1b65e904f1120d4ce3de633fdfd1784f6e85f0023cb82e9a033bf6b7c62247'
             '40871b6750e393b7627dc039c3460b39894fb7bb2514c71b39a1f163fe8e3f30'
             'de93958671c8230c2df79f7da7c406d4e0dfc53e119e9cb04ca44b8a02806671'
@@ -84,7 +85,8 @@ sha256sums=('9a1b65e904f1120d4ce3de633fdfd1784f6e85f0023cb82e9a033bf6b7c62247'
             '2a48b2a29652d7dee5578aed9e56dcd448d9f50b19387dfa462fc2ffb4ad5d9e'
             '25d1b2d4cd985cdf3e140b9724fd0c10590a7d06519aef6391c3f3029bffd6eb'
             '646b6e802e46f932fa793e0e9348c7c98064e46a9bac76f4ad258b66b2b3bba9'
-            '82bc03f43fd7e103c1373433340d6654cbc771723db54430b18eff48a3935a45')
+            '82bc03f43fd7e103c1373433340d6654cbc771723db54430b18eff48a3935a45'
+            '1c53d9b7a7e5028cf4c49986d17240b2873f6c50bef8c5a197ec87982f562fa2')
 
 # Helper macros to help make tasks easier #
 apply_patch_with_msg() {
@@ -130,6 +132,10 @@ prepare() {
   apply_patch_with_msg \
     0950-11.2.0-configure-msys2.patch \
     0951-11.2.0-msys2-spec.patch
+
+  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129396
+  apply_patch_with_msg \
+    9901-lto-Initialize-fdecoded_options-to-avoid-Wmaybe-uninitialized-warning.patch
 }
 
 build() {

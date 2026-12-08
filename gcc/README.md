@@ -5,6 +5,7 @@
 - Added `--with-pkgversion` and `--with-bugurl` to avoid confusion.
 - Defaults to `-march=x86-64-v3` instead of `-march=nocona -msahf`.
 - Adjusted `pkgver` related logic to enable build from snapshot.
+- Add `9901-lto-Initialize-fdecoded_options-to-avoid-Wmaybe-uninitialized-warning.patch` for [this bug](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129396).
 
 Inherited changes from [GCC for Windows's msys2 variant](https://github.com/dragon-archer/gcc-for-windows/tree/main/msys2)
 - Enable `STAGE1_CFLAGS="-O2"` to speed up.
