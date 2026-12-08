@@ -150,45 +150,49 @@ def checkout_paths(packages):
         print(f'{group}_paths<<END:PATHS\n{paths}\nEND:PATHS')
 
 
-def build_matrix(packages):
+def recipe_srcinfo(package):
+    group = package['group']
+    pkgbase = package['pkgbase']
+    env = dict(os.environ, MSYSTEM=package['msystem'], V3_PKGREL=package['pkgrel'],
+               UPSTREAM_DIR=f'.upstream/{group}')
+    if package['msystem'] == 'UCRT64':
+        env.update(MINGW_PREFIX='/ucrt64', MINGW_PACKAGE_PREFIX='mingw-w64-ucrt-x86_64',
+                   MINGW_CHOST='x86_64-w64-mingw32')
+    return subprocess.check_output(
+        ['bash', '.github/scripts/build-package.sh', pkgbase, str(package['vendored']).lower(), 'lint'],
+        env=env, text=True, encoding='utf-8',
+    )
+
+
+def schedule_matrix(packages):
     published = published_versions(REPO_INDEX / f"{os.environ['PACMAN_REPO']}.db")
+    matrix = []
+    metadata = {}
     for package in packages:
         group = package['group']
         pkgbase = package['pkgbase']
         revision = package['pkgrel']
         suffix = f'.v3.{revision}' if revision else '.v3'
         cache = REPO_INDEX / f'{pkgbase}.SRCINFO'
-        if not cache.is_file():
-            print(f'Build {group}/{pkgbase}: missing SRCINFO', file=sys.stderr)
+        cached = recipe_versions(cache.read_text(encoding='utf-8')) if cache.is_file() else {}
+        srcinfo = None
+        if not cached:
+            reason = 'missing SRCINFO'
+        elif not next(iter(cached.values())).endswith(suffix):
+            reason = f'expected pkgrel suffix {suffix}'
+        elif any(published.get(name) != version for name, version in cached.items()):
+            reason = 'missing or different version in repository'
         else:
-            expected = recipe_versions(cache.read_text(encoding='utf-8'))
-            if not next(iter(expected.values())).endswith(suffix):
-                print(f'Build {group}/{pkgbase}: expected pkgrel suffix {suffix}', file=sys.stderr)
-            else:
-                changes = {name: version for name, version in expected.items() if published.get(name) != version}
-                if not changes:
-                    print(f'Skip {group}/{pkgbase}: already published', file=sys.stderr)
-                    continue
-                for name, version in changes.items():
-                    print(f'Build {name}: {published.get(name, "missing")} -> {version}', file=sys.stderr)
-        yield package
+            if not package['vendored']:
+                srcinfo = recipe_srcinfo(package)
+            if srcinfo is None or recipe_versions(srcinfo) == cached:
+                print(f'Skip {group}/{pkgbase}: already published', file=sys.stderr)
+                continue
+            reason = 'upstream HEAD version or split packages changed'
+        print(f'Build {group}/{pkgbase}: {reason}', file=sys.stderr)
+        matrix.append(package)
+        metadata[pkgbase] = srcinfo if srcinfo is not None else recipe_srcinfo(package)
 
-
-def schedule_matrix(matrix):
-    metadata = {}
-    for package in matrix:
-        group = package['group']
-        pkgbase = package['pkgbase']
-        env = dict(os.environ, MSYSTEM=package['msystem'], V3_PKGREL=package['pkgrel'],
-                   UPSTREAM_DIR=f'.upstream/{group}')
-        if package['msystem'] == 'UCRT64':
-            env.update(MINGW_PREFIX='/ucrt64', MINGW_PACKAGE_PREFIX='mingw-w64-ucrt-x86_64',
-                       MINGW_CHOST='x86_64-w64-mingw32')
-        print(f'Lint {group}/{pkgbase}', file=sys.stderr, flush=True)
-        metadata[pkgbase] = subprocess.check_output(
-            ['bash', '.github/scripts/build-package.sh', pkgbase, str(package['vendored']).lower(), 'lint'],
-            env=env, text=True, encoding='utf-8',
-        )
     for queue in build_queues(matrix, metadata):
         name = queue[0]['pkgbase']
         print(f"Queue {name}: {' -> '.join(package['pkgbase'] for package in queue)}", file=sys.stderr)
@@ -202,9 +206,8 @@ def schedule_matrix(matrix):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--schedule']:
-        print('matrix=' + json.dumps(list(schedule_matrix(json.loads(os.environ['BUILD_MATRIX']))), separators=(',', ':')))
-    elif sys.argv[1:] == ['--checkout-paths']:
-        checkout_paths(list(package_list()))
+    packages = package_list()
+    if sys.argv[1:] == ['--checkout-paths']:
+        checkout_paths(list(packages))
     else:
-        print('matrix=' + json.dumps(list(build_matrix(package_list())), separators=(',', ':')))
+        print('matrix=' + json.dumps(list(schedule_matrix(packages)), separators=(',', ':')))

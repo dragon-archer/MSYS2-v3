@@ -1,10 +1,16 @@
-name: Build v3 packages
+name: Build x86-64-v3 packages
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '09 */8 * * *'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  queue: max
 
 permissions:
   contents: read
@@ -19,7 +25,7 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      matrix: ${{ steps.schedule.outputs.matrix }}
+      matrix: ${{ steps.packages.outputs.matrix }}
       msys2_sha: ${{ steps.msys2.outputs.commit }}
       mingw_sha: ${{ steps.mingw.outputs.commit }}
     steps:
@@ -31,10 +37,10 @@ jobs:
           ref: ${{ env.REPO_BRANCH }}
           path: repo-index
           persist-credentials: false
-      - name: Install YAML parser
+      - name: Install planning tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-yaml
+          sudo apt-get install -y python3-yaml makepkg
       - name: Read upstream checkout paths
         id: paths
         run: /usr/bin/python3 .github/scripts/read-package-list.py --checkout-paths >> "${GITHUB_OUTPUT}"
@@ -57,14 +63,6 @@ jobs:
       - name: Plan package builds
         id: packages
         run: /usr/bin/python3 .github/scripts/read-package-list.py >> "${GITHUB_OUTPUT}"
-      - name: Install makepkg
-        if: steps.packages.outputs.matrix != '[]'
-        run: sudo apt-get install -y makepkg
-      - name: Schedule build queues
-        id: schedule
-        env:
-          BUILD_MATRIX: ${{ steps.packages.outputs.matrix }}
-        run: /usr/bin/python3 .github/scripts/read-package-list.py --schedule >> "${GITHUB_OUTPUT}"
 
   build:
     name: Build ${{ matrix.name }}
@@ -146,16 +144,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    concurrency:
-      group: publish-pacman-repo
     defaults:
       run:
         shell: bash
     steps:
-      - name: Require current main SHA
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: '[[ $(gh api "repos/${PUBLISH_REPO}/git/ref/heads/main" --jq .object.sha) == "${GITHUB_SHA}" ]]'
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
