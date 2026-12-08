@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 import tarfile
 from pathlib import Path
@@ -105,9 +106,26 @@ def build_matrix(packages):
         }
 
 
+def lint_matrix(matrix):
+    for package in matrix:
+        group = package['group']
+        pkgbase = package['pkgbase']
+        env = dict(os.environ, MSYSTEM=package['msystem'], V3_PKGREL=package['pkgrel'],
+                   UPSTREAM_DIR=f'.upstream/{group}')
+        if package['msystem'] == 'UCRT64':
+            env.update(MINGW_PREFIX='/ucrt64', MINGW_PACKAGE_PREFIX='mingw-w64-ucrt-x86_64',
+                       MINGW_CHOST='x86_64-w64-mingw32')
+        print(f'Lint {group}/{pkgbase}', flush=True)
+        subprocess.run(
+            ['bash', '.github/scripts/build-package.sh', pkgbase, str(package['vendored']).lower(), 'lint'],
+            env=env, check=True,
+        )
+
+
 if __name__ == '__main__':
-    packages = list(package_list())
-    if sys.argv[1:] == ['--checkout-paths']:
-        checkout_paths(packages)
+    if sys.argv[1:] == ['--lint']:
+        lint_matrix(json.loads(os.environ['BUILD_MATRIX']))
+    elif sys.argv[1:] == ['--checkout-paths']:
+        checkout_paths(list(package_list()))
     else:
-        print('matrix=' + json.dumps(list(build_matrix(packages)), separators=(',', ':')))
+        print('matrix=' + json.dumps(list(build_matrix(package_list())), separators=(',', ':')))

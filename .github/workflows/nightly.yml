@@ -58,6 +58,13 @@ jobs:
           MSYS2_SHA: ${{ steps.msys2.outputs.commit }}
           MINGW_SHA: ${{ steps.mingw.outputs.commit }}
         run: /usr/bin/python3 .github/scripts/read-package-list.py >> "${GITHUB_OUTPUT}"
+      - name: Lint planned PKGBUILDs
+        if: steps.packages.outputs.matrix != '[]'
+        env:
+          BUILD_MATRIX: ${{ steps.packages.outputs.matrix }}
+        run: |
+          sudo apt-get install -y makepkg
+          /usr/bin/python3 .github/scripts/read-package-list.py --lint
 
   build:
     needs: plan
