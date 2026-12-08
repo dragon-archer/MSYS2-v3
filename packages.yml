@@ -1,5 +1,6 @@
 msys2:
   pacman:
     vendored: true
+    pkgrel: 2
 
 mingw: {}
