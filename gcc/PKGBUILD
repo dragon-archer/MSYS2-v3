@@ -135,7 +135,7 @@ prepare() {
 
   # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129396
   apply_patch_with_msg \
-    9901-lto-Initialize-fdecoded_options-to-avoid-Wmaybe-uninitialized-warning.patch
+    9901-lto-Initialize-fdecoded_options-to-avoid-Wmaybe-unin.patch
 }
 
 build() {
