@@ -94,7 +94,7 @@ jobs:
           msystem: ${{ matrix.msystem }}
           install: base-devel
           update: true
-      - name: Add v3 repository
+      - name: Add x86-64-v3 repository
         shell: msys2 {0}
         run: |
           set -e
@@ -108,12 +108,10 @@ jobs:
               cat /etc/pacman.conf.bak
             } > /etc/pacman.conf
           fi
-      - name: Start update using v3 repository
-        shell: msys2 {0}
-        run: pacman --noconfirm -Suuy
-      - name: Finish update using v3 repository
-        shell: msys2 {0}
-        run: pacman --noconfirm -Suu
+      - name: Update using x86-64-v3 repository
+        run: |
+          msys2 -c 'pacman --noconfirm -Suuy'
+          msys2 -c 'pacman --noconfirm -Suu'
       - name: Build package
         shell: msys2 {0}
         env:
