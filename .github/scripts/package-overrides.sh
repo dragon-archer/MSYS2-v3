@@ -1,6 +1,6 @@
-_v3_pkgrel_suffix=.v3${V3_PKGREL:+.${V3_PKGREL}}
-pkgrel+=${_v3_pkgrel_suffix}
+pkgrel+=.v3${V3_PKGREL:+.${V3_PKGREL}}
+arch=('x86_64')
 
-lint_pkgrel() {
-  check_pkgrel "${pkgrel%"${_v3_pkgrel_suffix}"}"
+check_pkgrel() {
+  check_pkgver "$@"
 }
