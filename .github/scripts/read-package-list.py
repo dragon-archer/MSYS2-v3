@@ -183,12 +183,11 @@ def schedule_matrix(packages):
         elif any(published.get(name) != version for name, version in cached.items()):
             reason = 'missing or different version in repository'
         else:
-            if not package['vendored']:
-                srcinfo = recipe_srcinfo(package)
-            if srcinfo is None or recipe_versions(srcinfo) == cached:
+            srcinfo = recipe_srcinfo(package)
+            if recipe_versions(srcinfo) == cached:
                 print(f'Skip {group}/{pkgbase}: already published', file=sys.stderr)
                 continue
-            reason = 'upstream HEAD version or split packages changed'
+            reason = 'recipe version or split packages changed'
         print(f'Build {group}/{pkgbase}: {reason}', file=sys.stderr)
         matrix.append(package)
         metadata[pkgbase] = srcinfo if srcinfo is not None else recipe_srcinfo(package)
