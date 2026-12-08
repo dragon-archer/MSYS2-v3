@@ -1,4 +1,6 @@
 msys2:
+  gcc:
+    vendored: true
   pacman:
     vendored: true
     pkgrel: 2
