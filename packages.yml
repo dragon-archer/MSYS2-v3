@@ -1,0 +1,5 @@
+msys2:
+  pacman:
+    vendored: true
+
+mingw: {}

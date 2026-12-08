@@ -1,0 +1,115 @@
+name: Build v3 packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PUBLISH_REPO: ${{ github.repository }}
+  REPO_BRANCH: repo
+  RELEASE_TAG: nightly
+  PACMAN_REPO: x86-64-v3
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.packages.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install YAML parser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-yaml
+      - name: Read package list
+        id: packages
+        run: /usr/bin/python3 .github/scripts/read-package-list.py >> "${GITHUB_OUTPUT}"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ matrix.upstream }}
+          path: .upstream
+          sparse-checkout: |
+            .ci
+            ${{ matrix.pkgbase }}
+          persist-credentials: false
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+        env:
+          __SETUP_MSYS2_USE_STAGING: 'true'
+        with:
+          msystem: ${{ matrix.msystem }}
+          install: base-devel
+          update: true
+      - name: Build package
+        shell: msys2 {0}
+        env:
+          PKGBASE: ${{ matrix.pkgbase }}
+          VENDORED: ${{ matrix.vendored }}
+        run: bash .github/scripts/build-package.sh "${PKGBASE}" "${VENDORED}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pkg-${{ matrix.group }}-${{ matrix.pkgbase }}
+          path: artifacts/packages/*.pkg.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: logs-${{ matrix.group }}-${{ matrix.pkgbase }}
+          path: artifacts/logs/
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-pacman-repo
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require current main SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: '[[ $(gh api "repos/${PUBLISH_REPO}/git/ref/heads/main" --jq .object.sha) == "${GITHUB_SHA}" ]]'
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.REPO_BRANCH }}
+          path: repo-index
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pkg-*
+          path: package-artifacts
+      - name: Prepare pacman indexes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pacman-package-manager makepkg libarchive-tools
+          bash .github/scripts/prepare-repo.sh package-artifacts publish
+      - name: Upload assets and publish indexes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/publish-repo.sh
