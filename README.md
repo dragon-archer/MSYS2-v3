@@ -9,6 +9,7 @@ This is **NOT** part of the official MSYS2 project. Use at your own risk. If you
 - Targets `MSYS` and `UCRT64` environments (`CLANG64` may be added in the future).
 - All packages carry a `.v3` suffix (or `.v3.<n>`) in `pkgrel`.
 - Package databases (`x86-64-v3.db`, `x86-64-v3.files`) are hosted on the [`repo`](https://github.com/dragon-archer/MSYS2-v3/tree/repo) branch, and package archives (`.pkg.tar.zst`) are hosted in the [`nightly`](https://github.com/dragon-archer/MSYS2-v3/releases/tag/nightly) release.
+- Most packages are built directly using the same PKGBUILDs from the official MSYS2 repositories. A few packages are vendored in this repository, see corresponding `README.md` files for details.
 
 ### Limitations
 
