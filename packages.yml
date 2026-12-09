@@ -4,7 +4,7 @@ msys2:
     vendored: true
   pacman:
     vendored: true
-    pkgrel: 2
+    pkgrel: 3
 
 mingw:
   mingw-w64-binutils:

@@ -8,7 +8,7 @@ This is **NOT** part of the official MSYS2 project. Use at your own risk. If you
 
 - Targets `MSYS` and `UCRT64` environments (`CLANG64` may be added in the future).
 - All packages carry a `.v3` suffix (or `.v3.<n>`) in `pkgrel`.
-- Package databases (`x86-64-v3.db`, `x86-64-v3.files`) are hosted on the [`repo`](https://github.com/dragon-archer/MSYS2-v3/tree/repo) branch, and package archives (`.pkg.tar.zst`) are hosted in the [`nightly`](https://github.com/dragon-archer/MSYS2-v3/releases/tag/nightly) release.
+- The [`nightly`](https://github.com/dragon-archer/MSYS2-v3/releases/tag/nightly) release serves package archives and the `x86-64-v3.db` and `x86-64-v3.files` databases. The [`repo`](https://github.com/dragon-archer/MSYS2-v3/tree/repo) branch also hosts a copy of the databases, with `.SRCINFO` files for each pkgbase that are built here.
 - Most packages are built directly using the same PKGBUILDs from the official MSYS2 repositories. A few packages are vendored in this repository, see corresponding `README.md` files for details.
 
 ### Limitations
@@ -22,8 +22,7 @@ Add the `[x86-64-v3]` repository **above** the official MSYS2 repositories in `/
 
 ```ini
 [x86-64-v3]
-Server = https://raw.githubusercontent.com/dragon-archer/MSYS2-v3/refs/heads/repo
-CacheServer = https://github.com/dragon-archer/MSYS2-v3/releases/download/nightly
+Server = https://github.com/dragon-archer/MSYS2-v3/releases/download/nightly
 SigLevel = Never
 ```
 
@@ -47,7 +46,7 @@ Currently only packages listed in [`packages.yml`](packages.yml) are built. Feel
 - [`.github/workflows/nightly.yml`](.github/workflows/nightly.yml): Runs on pushes to `main`, pull requests, manual dispatch, and every 8 hours:
   1. **Plan** (`ubuntu-latest`): Compares upstream/vendored `.SRCINFO` against the `repo` branch, skips up-to-date packages, and groups remaining packages into topologically sorted build queues.
   2. **Build** (`windows-latest`): Applies [`.github/scripts/package-overrides.sh`](.github/scripts/package-overrides.sh) (`pkgrel+=.v3...`, `arch=('x86_64')`) and builds each queue in MSYS2, feeding earlier outputs in a queue into a local repository for downstream packages.
-  3. **Publish** (`ubuntu-latest`, `main` only): Uploads `.pkg.tar.zst` archives to the `nightly` release and commits updated pacman databases and `.SRCINFO` files to the `repo` branch.
+  3. **Publish** (`ubuntu-latest`, `main` only): Uploads new package archives to the `nightly` release, updates the databases, then commits the databases and `.SRCINFO` files to the `repo` branch.
 
 ## License
 
