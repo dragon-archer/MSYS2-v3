@@ -13,5 +13,6 @@ mingw:
     vendored: true
     # GCC is generally updated more frequently than mingw-w64
     optional_deps: [mingw-w64-crt, mingw-w64-winpthreads]
+  mingw-w64-python:
   mingw-w64-sqlite:
   mingw-w64-winpthreads:
