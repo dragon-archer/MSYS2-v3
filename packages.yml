@@ -1,4 +1,5 @@
 msys2:
+  binutils:
   gcc:
     vendored: true
   pacman:
