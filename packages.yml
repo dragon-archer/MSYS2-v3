@@ -8,6 +8,7 @@ msys2:
 
 mingw:
   mingw-w64-binutils:
+  mingw-w64-cmake:
   mingw-w64-crt:
   mingw-w64-isl:
   mingw-w64-gcc:
@@ -18,6 +19,7 @@ mingw:
   mingw-w64-libc++:
     optional_deps: [mingw-w64-llvm]
   mingw-w64-llvm:
+  mingw-w64-meson:
   mingw-w64-mpc:
   mingw-w64-mpfr:
   mingw-w64-python:
