@@ -32,20 +32,24 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.REPO_BRANCH }}
           path: repo-index
           persist-credentials: false
+
       - name: Install planning tools
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-yaml python3-venv makepkg
           /usr/bin/python3 -m venv --system-site-packages "$RUNNER_TEMP/plan-venv"
           "$RUNNER_TEMP/plan-venv/bin/pip" install pacdb==0.1.0
+
       - name: Read upstream checkout paths
         id: paths
         run: '"$RUNNER_TEMP/plan-venv/bin/python" .github/scripts/read-package-list.py --checkout-paths >> "$GITHUB_OUTPUT"'
+
       - uses: actions/checkout@v7
         id: msys2
         if: steps.paths.outputs.msys2_paths != ''
@@ -54,6 +58,7 @@ jobs:
           path: .upstream/msys2
           sparse-checkout: ${{ steps.paths.outputs.msys2_paths }}
           persist-credentials: false
+
       - uses: actions/checkout@v7
         id: mingw
         if: steps.paths.outputs.mingw_paths != ''
@@ -62,6 +67,7 @@ jobs:
           path: .upstream/mingw
           sparse-checkout: ${{ steps.paths.outputs.mingw_paths }}
           persist-credentials: false
+
       - name: Plan package builds
         id: packages
         env:
@@ -89,6 +95,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
       - uses: actions/checkout@v7
         if: matrix.msys2_paths != ''
         with:
@@ -97,6 +104,7 @@ jobs:
           path: .upstream/msys2
           sparse-checkout: ${{ matrix.msys2_paths }}
           persist-credentials: false
+
       - uses: actions/checkout@v7
         if: matrix.mingw_paths != ''
         with:
@@ -105,13 +113,15 @@ jobs:
           path: .upstream/mingw
           sparse-checkout: ${{ matrix.mingw_paths }}
           persist-credentials: false
-      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+
+      - uses: msys2/setup-msys2@v2
         env:
           __SETUP_MSYS2_USE_STAGING: 'true'
         with:
           msystem: MSYS
           install: base-devel jq
           update: true
+
       - name: Add x86-64-v3 repository
         shell: msys2 {0}
         run: |
@@ -125,15 +135,18 @@ jobs:
               cat /etc/pacman.conf.bak
             } > /etc/pacman.conf
           fi
+
       - name: Update using x86-64-v3 repository
         run: |
           msys2 -c 'pacman --noconfirm -Suuy'
           msys2 -c 'pacman --noconfirm -Suu'
+
       - name: Build queue
         shell: msys2 {0}
         env:
           BUILD_QUEUE: ${{ matrix.packages }}
         run: bash .github/scripts/build-queue.sh
+
       - uses: actions/upload-artifact@v7
         id: packages
         with:
@@ -143,6 +156,7 @@ jobs:
             artifacts/packages/*.SRCINFO
           if-no-files-found: error
           compression-level: 0
+
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -158,26 +172,27 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    defaults:
-      run:
-        shell: bash
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.REPO_BRANCH }}
           path: repo-index
+
       - uses: actions/download-artifact@v8
         with:
           pattern: pkg-*
           path: package-artifacts
+
       - name: Prepare pacman indexes
         run: |
           sudo apt-get update
           sudo apt-get install -y pacman-package-manager makepkg libarchive-tools
           bash .github/scripts/prepare-repo.sh package-artifacts publish
+
       - name: Upload assets and publish indexes
         env:
           GH_TOKEN: ${{ github.token }}
