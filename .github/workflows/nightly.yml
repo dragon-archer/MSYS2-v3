@@ -40,10 +40,12 @@ jobs:
       - name: Install planning tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-yaml makepkg
+          sudo apt-get install -y python3-yaml python3-venv makepkg
+          /usr/bin/python3 -m venv --system-site-packages "$RUNNER_TEMP/plan-venv"
+          "$RUNNER_TEMP/plan-venv/bin/pip" install pacdb==0.1.0
       - name: Read upstream checkout paths
         id: paths
-        run: /usr/bin/python3 .github/scripts/read-package-list.py --checkout-paths >> "${GITHUB_OUTPUT}"
+        run: '"$RUNNER_TEMP/plan-venv/bin/python" .github/scripts/read-package-list.py --checkout-paths >> "$GITHUB_OUTPUT"'
       - uses: actions/checkout@v7
         id: msys2
         if: steps.paths.outputs.msys2_paths != ''
@@ -62,7 +64,15 @@ jobs:
           persist-credentials: false
       - name: Plan package builds
         id: packages
-        run: /usr/bin/python3 .github/scripts/read-package-list.py >> "${GITHUB_OUTPUT}"
+        env:
+          MINGW_DB_SOURCES: ${{ steps.paths.outputs.mingw_db_sources }}
+        run: |
+          db="$RUNNER_TEMP/sync"
+          mkdir -p "$db"
+          for source in staging/staging $MINGW_DB_SOURCES msys/x86_64/msys; do
+            curl -fsSL --retry 3 "https://repo.msys2.org/${source}.db" -o "$db/${source##*/}.db"
+          done
+          "$RUNNER_TEMP/plan-venv/bin/python" .github/scripts/read-package-list.py --sync-db-dir "$db" >> "$GITHUB_OUTPUT"
 
   build:
     name: Build ${{ matrix.name }}
