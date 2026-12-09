@@ -8,20 +8,30 @@ msys2:
 
 mingw:
   mingw-w64-binutils:
+  mingw-w64-bzip2:
   mingw-w64-cmake:
   mingw-w64-crt:
+  mingw-w64-expat:
   mingw-w64-isl:
   mingw-w64-gcc:
     vendored: true
     # GCC is generally updated more frequently than mingw-w64
     optional_deps: [mingw-w64-crt, mingw-w64-winpthreads]
   mingw-w64-gmp:
+  mingw-w64-libarchive:
+  mingw-w64-libb2:
   mingw-w64-libc++:
     optional_deps: [mingw-w64-llvm]
+  mingw-w64-libiconv:
   mingw-w64-llvm:
+  mingw-w64-lz4:
   mingw-w64-meson:
   mingw-w64-mpc:
   mingw-w64-mpfr:
+  mingw-w64-pcre2:
   mingw-w64-python:
   mingw-w64-sqlite:
   mingw-w64-winpthreads:
+  mingw-w64-xz:
+  mingw-w64-zlib:
+  mingw-w64-zstd:
