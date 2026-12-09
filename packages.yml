@@ -2,6 +2,7 @@ msys2:
   binutils:
   gcc:
     vendored: true
+  openssl:
   pacman:
     vendored: true
     pkgrel: 3
@@ -30,6 +31,7 @@ mingw:
   mingw-w64-meson:
   mingw-w64-mpc:
   mingw-w64-mpfr:
+  mingw-w64-openssl:
   mingw-w64-pcre2:
   mingw-w64-python:
   mingw-w64-sqlite:
