@@ -1,0 +1,38 @@
+pkgbase = xz
+	pkgdesc = Library and command line tools for XZ and LZMA compressed files
+	pkgver = 5.8.5
+	pkgrel = 1.v3
+	url = https://tukaani.org/xz/
+	arch = x86_64
+	license = spdx:GPL-2.0-or-later AND LGPL-2.1-or-later AND LicenseRef-xz-Public-Domain
+	makedepends = libiconv-devel
+	makedepends = gettext-devel
+	makedepends = autotools
+	makedepends = gcc
+	makedepends = po4a
+	makedepends = doxygen
+	depends = sh
+	depends = libiconv
+	depends = gettext
+	source = https://github.com/tukaani-project/xz/archive/refs/tags/v5.8.5.tar.gz
+	validpgpkeys = 3690C240CE51B4670D30AD1C38EE757D69184620
+	sha256sums = bb8cd43164df8cc54ed3359a66a78e8805a1fed0d40c7bac04ba89fac837c4f1
+
+pkgname = xz
+	groups = compression
+	license = spdx:GPL-2.0-or-later
+	depends = liblzma
+	depends = libiconv
+	depends = libintl
+
+pkgname = liblzma
+	pkgdesc = Library for XZ and LZMA compressed files
+	license = spdx:LGPL-2.1-or-later
+	depends = 
+
+pkgname = liblzma-devel
+	pkgdesc = Liblzma headers and libraries
+	license = spdx:LGPL-2.1-or-later AND LicenseRef-xz-Public-Domain
+	depends = liblzma
+	depends = libiconv-devel
+	depends = gettext-devel

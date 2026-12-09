@@ -1,0 +1,15 @@
+pkgbase = mingw-w64-upx
+	pkgdesc = Ultimate executable compressor. (mingw-w64)
+	pkgver = 5.3.1
+	pkgrel = 1.v3
+	url = https://upx.github.io/
+	arch = x86_64
+	license = spdx:GPL-2.0-or-later
+	makedepends = mingw-w64-ucrt-x86_64-cc
+	makedepends = mingw-w64-ucrt-x86_64-cmake
+	makedepends = mingw-w64-ucrt-x86_64-ninja
+	depends = mingw-w64-ucrt-x86_64-cc-libs
+	source = https://github.com/upx/upx/releases/download/v5.3.1/upx-5.3.1-src.tar.xz
+	sha256sums = ece4a0cbbe9b6584de2e39d0d887b3ecdfd1648d5ad8e20266485a76de09c28a
+
+pkgname = mingw-w64-ucrt-x86_64-upx
