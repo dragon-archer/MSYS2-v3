@@ -1,11 +1,18 @@
 msys2:
   binutils:
+  bzip2:
   gcc:
     vendored: true
+  gzip:
+  libarchive:
+  lz4:
   openssl:
   pacman:
     vendored: true
     pkgrel: 3
+  xz:
+  zlib:
+  zstd:
 
 mingw:
   mingw-w64-7zip:
