@@ -1,0 +1,22 @@
+pkgbase = mingw-w64-libb2
+	pkgdesc = C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp hash functions (mingw-w64)
+	pkgver = 0.98.1
+	pkgrel = 3.v3
+	url = https://blake2.net/
+	arch = x86_64
+	license = custom:CC0
+	makedepends = mingw-w64-ucrt-x86_64-autotools
+	makedepends = mingw-w64-ucrt-x86_64-cc
+	depends = mingw-w64-ucrt-x86_64-cc-libs
+	source = https://github.com/BLAKE2/libb2/releases/download/v0.98.1/libb2-0.98.1.tar.gz
+	source = https://github.com/BLAKE2/libb2/commit/c4283b3469f94d6e209b5f22a4cea6ba1f27d8a8.patch
+	source = https://github.com/BLAKE2/libb2/commit/186ffdfcde580b609ed46af10553924408bed878.patch
+	source = https://github.com/BLAKE2/libb2/commit/1705999115f86418b781e33eeecc969dd169cb86.patch
+	source = https://github.com/BLAKE2/libb2/commit/48e205f0700f7f010e082aed0e273850b09b5907.patch
+	sha256sums = 53626fddce753c454a3fea581cbbc7fe9bbcf0bc70416d48fdbbf5d87ef6c72e
+	sha256sums = 659ed91b71240e3137f59b95996c26ada973a5c4245d1943a24f45667a8342af
+	sha256sums = ad6ded2c28cd141ddcafc45191b9fe0741bd7a90530088eeb837389cc3406e0d
+	sha256sums = 745a67e5abeee1617bbe1e94b35bc1c981aa7c9e22c49fdaf5d8aac4defcb4a4
+	sha256sums = 937bdbee7c1dd7ad2f4185e41889c51c165c99cd6d7cccd0617148e890d545e1
+
+pkgname = mingw-w64-ucrt-x86_64-libb2

@@ -1,0 +1,19 @@
+pkgbase = mingw-w64-7zip
+	pkgdesc = A file archiver with a high compression ratio (mingw-w64)
+	pkgver = 26.06
+	pkgrel = 1.v3
+	url = https://7-zip.org
+	arch = x86_64
+	license = spdx:LGPL-2.1-or-later AND BSD-3-Clause
+	makedepends = mingw-w64-ucrt-x86_64-cc
+	depends = mingw-w64-ucrt-x86_64-cc-libs
+	source = https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz
+	source = 001-disable-static.patch
+	source = 002-fix-build-on-aarch64.patch
+	source = 003-fix-sfxmod-location.patch
+	sha256sums = a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4
+	sha256sums = 80678c664cefb38e6402c83fc0878911c142e471ce42665291bb313d8c8e5185
+	sha256sums = 1162ef09dfec3a6622998141e8b1b8841e71ab94e3a9fffac057c5034550ead5
+	sha256sums = c0e2df712efa483aa123abfc6206e4f5a8aa5fe877fc8756be13f9bbef343091
+
+pkgname = mingw-w64-ucrt-x86_64-7zip

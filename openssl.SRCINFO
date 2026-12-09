@@ -1,0 +1,36 @@
+pkgbase = openssl
+	pkgdesc = The Open Source toolkit for Secure Sockets Layer and Transport Layer Security
+	pkgver = 4.1.1
+	pkgrel = 2.v3
+	url = https://openssl-library.org
+	arch = x86_64
+	license = spdx:Apache-2.0
+	makedepends = gcc
+	makedepends = tar
+	makedepends = perl
+	makedepends = diffutils
+	makedepends = nasm
+	noextract = openssl-4.1.1.tar.gz
+	source = https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz
+	source = https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz.asc
+	source = 0001-Use-usr-ssl-as-ca-dir-instead-of-.-demoCA.patch
+	source = 0002-Support-MSYS2.patch
+	validpgpkeys = B146647E45A7B33947AB226B2A2C87D161692D40
+	sha256sums = cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62
+	sha256sums = SKIP
+	sha256sums = 7ff3213d8d085238695f076d254f16d15b16a9baca1f9393c1bed0057006da2c
+	sha256sums = f643ea30404c7ff0f4984c23b7b868fc58318427bd9d5f8116aef4621a5ba592
+
+pkgname = openssl
+	depends = libopenssl
+	optdepends = ca-certificates
+	optdepends = perl
+
+pkgname = libopenssl
+	depends = 
+
+pkgname = openssl-devel
+	pkgdesc = Openssl headers and libraries
+	depends = libopenssl=4.1.1
+
+pkgname = openssl-docs

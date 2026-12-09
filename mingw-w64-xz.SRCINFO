@@ -1,0 +1,20 @@
+pkgbase = mingw-w64-xz
+	pkgdesc = Library and command line tools for XZ and LZMA compressed files (mingw-w64)
+	pkgver = 5.8.5
+	pkgrel = 1.v3
+	url = https://tukaani.org/xz
+	arch = x86_64
+	license = spdx:0BSD AND LGPL-2.1-or-later AND GPL-2.0-or-later
+	makedepends = mingw-w64-ucrt-x86_64-cc
+	makedepends = mingw-w64-ucrt-x86_64-autotools
+	makedepends = mingw-w64-ucrt-x86_64-gettext-tools
+	makedepends = mingw-w64-ucrt-x86_64-doxygen
+	makedepends = po4a
+	depends = mingw-w64-ucrt-x86_64-gettext-runtime
+	source = https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.xz
+	source = https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.xz.sig
+	validpgpkeys = 3690C240CE51B4670D30AD1C38EE757D69184620
+	sha256sums = 753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2
+	sha256sums = SKIP
+
+pkgname = mingw-w64-ucrt-x86_64-xz

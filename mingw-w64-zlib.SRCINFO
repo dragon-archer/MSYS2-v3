@@ -1,0 +1,34 @@
+pkgbase = mingw-w64-zlib
+	pkgver = 1.4
+	pkgrel = 3.v3
+	url = https://www.zlib.net/
+	arch = x86_64
+	license = spdx:Zlib
+	makedepends = mingw-w64-ucrt-x86_64-cc
+	makedepends = mingw-w64-ucrt-x86_64-cmake
+	makedepends = mingw-w64-ucrt-x86_64-ninja
+	makedepends = mingw-w64-ucrt-x86_64-bzip2
+	source = https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.xz
+	source = https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.xz.asc
+	source = 01-no-extra-suffix-for-static-library.patch
+	source = 02-no-pdb-for-mingw.patch
+	source = 03-fix-output-name-for-zlib1.patch
+	source = 04-no-minizip-headers-in-zlib1.patch
+	source = 08-Add-bzip2-library-to-pkg-config-file.patch
+	validpgpkeys = 5ED46A6721D365587791E2AA783FCD8E58BCAFBA
+	sha256sums = 4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c
+	sha256sums = SKIP
+	sha256sums = c3d9dd52828a458b7558712dda57b4acf1ddfe9944d6c1a2675e1471e661975d
+	sha256sums = 3b969ab5377633fc9e66c1ae862b2d5bc37f954a2bfe56d752b280ea13e3bec2
+	sha256sums = aa541a5f4c50c5355209f7f94087e5970ebb8c34100b5ad5adba690bc100c992
+	sha256sums = 39e63187a6bd6108ec926e7148d5a43e67ed8b8beb4e1c82e8408248c0d1f0c3
+	sha256sums = f48b0b314c6943a2317402d5a808e78ef2e54838272e8e80a425b1e7ba3c50aa
+
+pkgname = mingw-w64-ucrt-x86_64-zlib
+	pkgdesc = Compression library implementing the deflate compression method found in gzip and PKZIP (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-libgcc
+
+pkgname = mingw-w64-ucrt-x86_64-minizip
+	pkgdesc = Mini zip and unzip based on zlib (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-bzip2
+	depends = mingw-w64-ucrt-x86_64-zlib
