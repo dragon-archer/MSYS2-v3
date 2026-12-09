@@ -7,6 +7,7 @@ msys2:
     pkgrel: 3
 
 mingw:
+  mingw-w64-7zip:
   mingw-w64-binutils:
   mingw-w64-bzip2:
   mingw-w64-cmake:
@@ -17,6 +18,7 @@ mingw:
     vendored: true
     # GCC is generally updated more frequently than mingw-w64
     optional_deps: [mingw-w64-crt, mingw-w64-winpthreads]
+  mingw-w64-gettext:
   mingw-w64-gmp:
   mingw-w64-libarchive:
   mingw-w64-libb2:
