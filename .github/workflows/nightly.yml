@@ -121,7 +121,6 @@ jobs:
             {
               printf '%s\n' "[${PACMAN_REPO}]" \
                 "Server = https://github.com/${PUBLISH_REPO}/releases/download/${RELEASE_TAG}" \
-                "Server = https://raw.githubusercontent.com/${PUBLISH_REPO}/refs/heads/${REPO_BRANCH}" \
                 'SigLevel = Never' ''
               cat /etc/pacman.conf.bak
             } > /etc/pacman.conf
