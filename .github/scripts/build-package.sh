@@ -4,13 +4,16 @@ set -eo pipefail
 pkgbase=$1
 vendored=$2
 mode=${3:-build}
-if [[ ${mode} == lint ]]; then
+if [[ ${mode} == srcinfo ]]; then
     repo_root=$(pwd -P)
     mkdir -p "${repo_root}/.local"
-    build_dir=$(mktemp -d "${repo_root}/.local/v3-lint.XXXXXX")
-else
+    build_dir=$(mktemp -d "${repo_root}/.local/v3-srcinfo.XXXXXX")
+elif [[ ${mode} == build ]]; then
     repo_root=$(cygpath -u "${PWD}")
     build_dir=$(mktemp -d /v3-build.XXXXXX)
+else
+    printf 'Unknown mode: %s\n' "${mode}" >&2
+    exit 2
 fi
 trap 'cd / && rm -rf -- "${build_dir}"' EXIT
 
@@ -28,8 +31,11 @@ if [[ ${mode} == build ]]; then
 fi
 cp "${repo_root}/.github/scripts/package-overrides.sh" v3-overrides.sh
 printf '\nsource "${startdir}/v3-overrides.sh"\n' >> PKGBUILD
-if [[ ${mode} == lint ]]; then
-    MAKEPKG_LINT_PKGBUILD=1 makepkg --printsrcinfo
+if [[ ${mode} == srcinfo ]]; then
+    if [[ ${MAKEPKG_LINT_PKGBUILD:-0} == 0 ]]; then
+        printf 'lint_pkgbuild() { :; }\n' >> PKGBUILD
+    fi
+    makepkg --printsrcinfo
     exit
 fi
 

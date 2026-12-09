@@ -120,9 +120,10 @@ def checkout_paths(packages):
         print(f"{group}_paths<<END:PATHS\n{paths}\nEND:PATHS")
 
 
-def recipe_srcinfo(package, upstream):
+def recipe_srcinfo(package, upstream, *, lint):
     pkgbase = package["pkgbase"]
     env = dict(os.environ, MSYSTEM=package["msystem"], V3_PKGREL=package["pkgrel"], UPSTREAM_DIR=upstream.as_posix())
+    env["MAKEPKG_LINT_PKGBUILD"] = "1" if lint else "0"
     if package["group"] == "mingw":
         env.update(MINGW_PREFIX=f"/{MINGW_REPO}", MINGW_PACKAGE_PREFIX=MINGW_PACKAGE_PREFIX, MINGW_CHOST=MINGW_CHOST)
     bash = ["bash"]
@@ -130,7 +131,7 @@ def recipe_srcinfo(package, upstream):
         bash = [subprocess.check_output(["cygpath", "-w", "/usr/bin/bash.exe"], text=True).strip(), "--login"]
         env["CHERE_INVOKING"] = "1"
     return subprocess.check_output(
-        [*bash, ".github/scripts/build-package.sh", pkgbase, str(package["vendored"]).lower(), "lint"],
+        [*bash, ".github/scripts/build-package.sh", pkgbase, str(package["vendored"]).lower(), "srcinfo"],
         env=env,
         text=True,
         encoding="utf-8",
@@ -157,7 +158,6 @@ def schedule_matrix(packages, directory, simulate=None):
         upstream = Path(".upstream") / group
         if simulate and not upstream.is_dir():
             upstream = Path("..") / {"msys2": "MSYS2-packages", "mingw": "MINGW-packages"}[group]
-        srcinfo = None
         if simulate:
             reason = "selected for simulation"
         elif not cached:
@@ -167,14 +167,13 @@ def schedule_matrix(packages, directory, simulate=None):
         elif any(published.get(name) != version for name, version in cached.items()):
             reason = "missing or different version in repository"
         else:
-            srcinfo = recipe_srcinfo(package, upstream)
-            if recipe_versions(srcinfo) == cached:
+            if recipe_versions(recipe_srcinfo(package, upstream, lint=False)) == cached:
                 print(f"Skip {group}/{pkgbase}: already published", file=sys.stderr)
                 continue
             reason = "recipe version or split packages changed"
         print(f"Build {group}/{pkgbase}: {reason}", file=sys.stderr)
         matrix.append(package)
-        metadata[pkgbase] = srcinfo if srcinfo is not None else recipe_srcinfo(package, upstream)
+        metadata[pkgbase] = recipe_srcinfo(package, upstream, lint=True)
 
     if not matrix:
         return
