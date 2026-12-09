@@ -193,12 +193,9 @@ def schedule_matrix(packages, directory, simulate=None):
         print(f"Queue {name}: {sequence}", file=sys.stdout if simulate else sys.stderr)
         yield {
             "name": name,
-            "packages": json.dumps(
-                [
-                    {key: package[key] for key in ("pkgbase", "group", "msystem", "vendored", "pkgrel")}
-                    for package in queue
-                ],
-                separators=(",", ":"),
+            "packages": "\n".join(
+                f"{p['pkgbase']}\t{p['group']}\t{p['msystem']}\t{str(p['vendored']).lower()}\t{p['pkgrel']}"
+                for p in queue
             ),
             **{
                 f"{group}_paths": sparse_paths(queue, group)

@@ -119,7 +119,7 @@ jobs:
           __SETUP_MSYS2_USE_STAGING: 'true'
         with:
           msystem: MSYS
-          install: base-devel jq
+          install: base-devel
           update: true
 
       - name: Add ${{ env.PACMAN_REPO }} repository
