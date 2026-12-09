@@ -40,6 +40,7 @@ mingw:
   mingw-w64-pcre2:
   mingw-w64-python:
   mingw-w64-sqlite:
+  mingw-w64-upx:
   mingw-w64-winpthreads:
   mingw-w64-xz:
   mingw-w64-zlib:
