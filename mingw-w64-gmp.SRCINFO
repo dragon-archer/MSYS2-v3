@@ -1,0 +1,19 @@
+pkgbase = mingw-w64-gmp
+	pkgdesc = A free library for arbitrary precision arithmetic (mingw-w64)
+	pkgver = 6.3.0
+	pkgrel = 3.v3
+	url = https://gmplib.org/
+	arch = x86_64
+	license = spdx:LGPL-3.0-or-later AND GPL-2.0-or-later
+	makedepends = mingw-w64-ucrt-x86_64-autotools
+	makedepends = mingw-w64-ucrt-x86_64-cc
+	depends = mingw-w64-ucrt-x86_64-cc-libs
+	source = https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz
+	source = https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz.sig
+	source = 0001-fix-gmp-staticlib.patch
+	validpgpkeys = 343C2FF0FBEE5EC2EDBEF399F3599FF828C67298
+	sha256sums = a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898
+	sha256sums = SKIP
+	sha256sums = 7c3cde2634baa2cb1c31404bbfed2d8d7ba33556971ac842a08f2e87667849ab
+
+pkgname = mingw-w64-ucrt-x86_64-gmp
