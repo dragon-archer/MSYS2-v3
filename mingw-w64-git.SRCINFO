@@ -1,0 +1,143 @@
+pkgbase = mingw-w64-git
+	pkgdesc = The fast distributed version control system (mingw-w64)
+	pkgver = 2.56.1.2
+	pkgrel = 1.v3
+	url = https://gitforwindows.org/
+	arch = x86_64
+	license = GPL2
+	makedepends = git
+	makedepends = openssh
+	makedepends = ca-certificates
+	makedepends = xmlto
+	makedepends = docbook-xsl
+	makedepends = docbook-xsl-ns
+	makedepends = mingw-w64-ucrt-x86_64-cc
+	makedepends = mingw-w64-ucrt-x86_64-curl
+	makedepends = mingw-w64-ucrt-x86_64-expat>=2.0
+	makedepends = mingw-w64-ucrt-x86_64-pcre2
+	makedepends = mingw-w64-ucrt-x86_64-asciidoctor
+	makedepends = mingw-w64-ucrt-x86_64-rust
+	options = strip
+	source = git::git+https://github.com/git-for-windows/git.git#tag=v2.56.1.windows.2
+	source = git-for-windows.ico
+	source = start-ssh-agent.cmd
+	source = start-ssh-pageant.cmd
+	source = git-wrapper.c
+	source = git-bash.rc
+	source = git-bash.adoc
+	source = git-cmd.rc
+	source = git-wrapper.rc
+	source = gitk.rc
+	source = compat-bash.rc
+	source = tig.rc
+	source = mingw-w64-git.mak
+	source = cv2pdb-strip
+	source = edit-git-bash.c
+	sha256sums = eb7a9f40f837d9c16a5b453c17da2e9e8dadaa7e41c2247088771a1de3f3b9ef
+	sha256sums = a9dcba5aebc93ae7aacdee03275780fc6c0f15e88fda30c93041e75851e75090
+	sha256sums = 7e6c5f3dc6a4209dca0e1f38880b2978500a5c745c04bc60dbeda5fc48e8d3cb
+	sha256sums = 80b0b11efe5a2f9b4cd92f28c260d0b3aad8b809c34ed95237c59b73e08ade0b
+	sha256sums = c24bab1178721707c848b370aabfc3714a570d0ff34b664d318104a86098d58c
+	sha256sums = dab3e41e935a33f443a4ff4ef4ce92c191b6d952d9eb37e14885540ad5af99ed
+	sha256sums = c975292adae1f2666f07f8ee9b7d50576da249d9151c6bd211602adc8d37b6ab
+	sha256sums = 53e630f581bee400100d074189754413afb6670ba1c09a5a3a09c5b575e41e60
+	sha256sums = db754d6fe6722ad54d43df15ee93b1d9cead406158ed84dcbf35e5b4225469ed
+	sha256sums = db754d6fe6722ad54d43df15ee93b1d9cead406158ed84dcbf35e5b4225469ed
+	sha256sums = cbed8b133eb9eec9972f146be5c3ff49db29b2fff8ab9c87a6d0c646c08a5128
+	sha256sums = 027155aa6ca5f11ad7bcb89550a470935a9f22a9d5b3ab80a9eb209983258c1f
+	sha256sums = 98efa20e7daff3153086610edc6d7f58bd5304b2ca62cd5c196896a1ff90e2be
+	sha256sums = 7413506c59d25621e475aa45447993748332c72cfbb4cf94cce6bee6f1218a09
+	sha256sums = 6d83e1cb1acdb6eb1f2d5cb9299298e57680f5ca43d43c3e67c9da17f21b9b01
+
+pkgname = mingw-w64-ucrt-x86_64-git
+	depends = mingw-w64-ucrt-x86_64-curl
+	depends = mingw-w64-ucrt-x86_64-ca-certificates
+	depends = mingw-w64-ucrt-x86_64-expat>=2.0
+	depends = mingw-w64-ucrt-x86_64-pcre2
+	depends = nano
+
+pkgname = mingw-w64-ucrt-x86_64-git-doc-html
+
+pkgname = mingw-w64-ucrt-x86_64-git-doc-man
+
+pkgname = mingw-w64-ucrt-x86_64-git-subtree
+	pkgdesc = Subtree support for Git (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+
+pkgname = mingw-w64-ucrt-x86_64-git-credential-wincred
+	pkgdesc = Git credential helper for Windows Credential Manager (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+
+pkgname = mingw-w64-ucrt-x86_64-git-perl
+	pkgdesc = Perl module for Git (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = perl>=5.14.0
+	depends = perl-error
+	depends = perl-libwww
+	depends = perl-termreadkey
+
+pkgname = mingw-w64-ucrt-x86_64-git-send-email
+	pkgdesc = Send patch emails with git (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = mingw-w64-ucrt-x86_64-git-perl=2.56.1.2
+	depends = perl-authen-sasl
+	depends = perl-mime-tools
+	depends = perl-net-smtp-ssl
+
+pkgname = mingw-w64-ucrt-x86_64-gitweb
+	pkgdesc = Git web interface (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = perl
+
+pkgname = mingw-w64-ucrt-x86_64-git-svn
+	pkgdesc = Subversion support for Git (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = mingw-w64-ucrt-x86_64-git-perl=2.56.1.2
+	depends = subversion
+
+pkgname = mingw-w64-ucrt-x86_64-git-archimport
+	pkgdesc = Import an Arch repository into Git (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = mingw-w64-ucrt-x86_64-git-perl=2.56.1.2
+
+pkgname = mingw-w64-ucrt-x86_64-git-cvs
+	pkgdesc = CVS support for Git (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = mingw-w64-ucrt-x86_64-git-perl=2.56.1.2
+	depends = perl-dbi
+
+pkgname = mingw-w64-ucrt-x86_64-git-p4
+	pkgdesc = Perforce support for Git (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = mingw-w64-ucrt-x86_64-python
+
+pkgname = mingw-w64-ucrt-x86_64-gitk
+	pkgdesc = Git repository browser (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = mingw-w64-ucrt-x86_64-tcl
+	depends = mingw-w64-ucrt-x86_64-tk
+
+pkgname = mingw-w64-ucrt-x86_64-git-gui
+	pkgdesc = Git GUI tool (mingw-w64)
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = mingw-w64-ucrt-x86_64-tcl
+	depends = mingw-w64-ucrt-x86_64-tk
+
+pkgname = mingw-w64-ucrt-x86_64-git-for-windows-addons
+	pkgdesc = Git for Windows extra executables and wrappers (mingw-w64)
+	install = mingw-w64-ucrt-x86_64-git-for-windows-addons.install
+	depends = mingw-w64-ucrt-x86_64-git=2.56.1.2
+	depends = mingw-w64-ucrt-x86_64-git-subtree
+	depends = mingw-w64-ucrt-x86_64-git-credential-wincred
+	depends = mingw-w64-ucrt-x86_64-git-send-email
+	depends = mingw-w64-ucrt-x86_64-gitk
+	depends = mingw-w64-ucrt-x86_64-git-gui
+	conflicts = mingw-w64-ucrt-x86_64-git-perl
+	conflicts = mingw-w64-ucrt-x86_64-git-send-email
+	conflicts = mingw-w64-ucrt-x86_64-git-svn
+	conflicts = mingw-w64-ucrt-x86_64-git-archimport
+	conflicts = mingw-w64-ucrt-x86_64-git-cvs
+	conflicts = mingw-w64-ucrt-x86_64-gitk
+	conflicts = mingw-w64-ucrt-x86_64-git-gui
+	conflicts = mingw-w64-ucrt-x86_64-gitweb
+	conflicts = mingw-w64-ucrt-x86_64-git-p4
