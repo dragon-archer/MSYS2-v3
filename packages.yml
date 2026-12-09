@@ -3,6 +3,7 @@ msys2:
   bzip2:
   gcc:
     vendored: true
+  git:
   gzip:
   libarchive:
   lz4:
@@ -10,6 +11,7 @@ msys2:
   pacman:
     vendored: true
     pkgrel: 3
+  rsync:
   xz:
   zlib:
   zstd:
@@ -26,6 +28,7 @@ mingw:
     vendored: true
     # GCC is generally updated more frequently than mingw-w64
     optional_deps: [mingw-w64-crt, mingw-w64-winpthreads]
+  mingw-w64-git:
   mingw-w64-gmp:
   mingw-w64-libarchive:
   mingw-w64-libb2:
