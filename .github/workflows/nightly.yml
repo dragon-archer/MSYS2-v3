@@ -122,21 +122,16 @@ jobs:
           install: base-devel jq
           update: true
 
-      - name: Add x86-64-v3 repository
+      - name: Add ${{ env.PACMAN_REPO }} repository
         shell: msys2 {0}
         run: |
-          set -e
-          if ! grep -qFx "[${PACMAN_REPO}]" /etc/pacman.conf; then
-            cp /etc/pacman.conf /etc/pacman.conf.bak
-            {
-              printf '%s\n' "[${PACMAN_REPO}]" \
-                "Server = https://github.com/${PUBLISH_REPO}/releases/download/${RELEASE_TAG}" \
-                'SigLevel = Never' ''
-              cat /etc/pacman.conf.bak
-            } > /etc/pacman.conf
-          fi
+          sed -i '1i\
+          ['${PACMAN_REPO}']\
+          Server = https://github.com/'${PUBLISH_REPO}'/releases/download/'${RELEASE_TAG}'\
+          SigLevel = Never\
+          ' /etc/pacman.conf
 
-      - name: Update using x86-64-v3 repository
+      - name: Update using ${{ env.PACMAN_REPO }} repository
         run: |
           msys2 -c 'pacman --noconfirm -Suuy'
           msys2 -c 'pacman --noconfirm -Suu'
