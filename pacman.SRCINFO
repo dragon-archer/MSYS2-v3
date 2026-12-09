@@ -1,7 +1,7 @@
 pkgbase = pacman
 	pkgdesc = A library-based package manager with dependency support (MSYS2 port)
 	pkgver = 6.1.0
-	pkgrel = 34.v3.2
+	pkgrel = 34.v3.3
 	url = https://www.archlinux.org/pacman/
 	arch = x86_64
 	license = spdx:GPL-2.0-or-later
@@ -77,7 +77,7 @@ pkgbase = pacman
 	validpgpkeys = 6645B0A8C7005E78DB1D7864F99FFE0FEAE999BD
 	validpgpkeys = B8151B117037781095514CA7BBDFFC92306B1121
 	sha256sums = 803cba087e713a59866797747c3c63abbc0e4354c45cc2c0467d11e78364d66f
-	sha256sums = 98fa80963a1763c418eedda5939b365ea6f4d76f5381d0be788b86e97dc85df2
+	sha256sums = 71032342c82417d9a55ed0d3b48cc9efa30d7bac55a8cd8d603ec74592b0cd1e
 	sha256sums = ec4bedb36472d26e454c621afeddac55f864f2a36c10cc41d522dc141ea2ed6c
 	sha256sums = d6808031e5ab54896c6ccff81a0fefdf6a548ff6d4e38fbf6b1f2be1fc2eba96
 	sha256sums = 15d9f8c83e4ca451199b321289096ed1d6f63f7d29109597cb9fa0f9b1efcfb6
