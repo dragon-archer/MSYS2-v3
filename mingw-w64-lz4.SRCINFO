@@ -1,13 +1,17 @@
 pkgbase = mingw-w64-lz4
 	pkgdesc = Very fast lossless compression algorithm (mingw-w64)
 	pkgver = 1.11.1
-	pkgrel = 2.v3
+	pkgrel = 3.v3
 	url = https://lz4.github.io/lz4/
 	arch = x86_64
 	license = spdx:BSD-2-Clause AND GPL-2.0-or-later
 	checkdepends = diffutils
 	makedepends = mingw-w64-ucrt-x86_64-cc
+	makedepends = mingw-w64-ucrt-x86_64-cmake
+	makedepends = mingw-w64-ucrt-x86_64-ninja
 	source = https://github.com/lz4/lz4/archive/v1.11.1/lz4-1.11.1.tar.gz
+	source = 001-fix-cmake-build-on-mingw.patch
 	sha256sums = 683fed08a844ad012196381e40badf80c0bbe4962959761416d41c9e67d77ec7
+	sha256sums = 43f1ca778f38c3f14ab1d99ea69fc71466af232f9beaa01c23d71342601ff28f
 
 pkgname = mingw-w64-ucrt-x86_64-lz4
