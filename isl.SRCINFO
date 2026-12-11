@@ -1,0 +1,22 @@
+pkgbase = isl
+	pkgdesc = Library for manipulating sets and relations of integer points bounded by linear constraints
+	pkgver = 0.28
+	pkgrel = 1.v3
+	url = https://libisl.sourceforge.io/
+	arch = x86_64
+	license = spdx:MIT
+	makedepends = gmp-devel
+	makedepends = autotools
+	makedepends = gcc
+	depends = gmp
+	source = https://libisl.sourceforge.io/isl-0.28.tar.xz
+	source = isl-0.14.1-no-undefined.patch
+	sha256sums = 3dc31b8e1b18329e42d5dfbf84dd55e15c59b61569a2ab246f61497d9592f727
+	sha256sums = 83655a7202f0a0dcce1782d4b365252bf1ad12a522b7ad82ab578ee5ec46433b
+
+pkgname = isl
+
+pkgname = isl-devel
+	pkgdesc = ISL headers and libraries
+	depends = isl=0.28
+	depends = gmp-devel
