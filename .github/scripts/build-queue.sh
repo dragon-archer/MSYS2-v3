@@ -8,6 +8,9 @@ packages="${repo_root}/artifacts/packages"
 work="${repo_root}/artifacts/current"
 mkdir -p "${packages}"
 
+# HACK: Get better compression rate
+printf '%s\n' "COMPRESSZST=(zstd -c -T0 --ultra -22 -)" >> /etc/makepkg.conf
+
 mapfile -t tasks <<< "${BUILD_QUEUE}"
 for task in "${!tasks[@]}"; do
     IFS=$'\t' read -r pkgbase group msystem vendored pkgrel <<< "${tasks[task]}"
