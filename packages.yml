@@ -11,6 +11,7 @@ msys2:
   pacman:
     vendored: true
     pkgrel: 3
+  python:
   rsync:
   xz:
   zlib:
