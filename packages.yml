@@ -33,8 +33,8 @@ mingw:
   mingw-w64-libarchive:
   mingw-w64-libb2:
   mingw-w64-libc++:
-    optional_deps: [mingw-w64-llvm]
   mingw-w64-llvm:
+    optional_deps: [mingw-w64-libc++]
   mingw-w64-lz4:
   mingw-w64-meson:
   mingw-w64-mpc:
