@@ -1,12 +1,16 @@
 msys2:
   binutils:
   bzip2:
+  isl:
   gcc:
     vendored: true
   git:
+  gmp:
   gzip:
   libarchive:
   lz4:
+  mpc:
+  mpfr:
   openssl:
   pacman:
     vendored: true
