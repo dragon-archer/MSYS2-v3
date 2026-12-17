@@ -8,21 +8,21 @@
 
 if [[ ${CARCH} != i686 ]]; then
   _enable_ada=yes
+  _enable_doc=yes
   _enable_fortran=yes
   _enable_gdb=yes
   _enable_jit=yes
   _enable_lto=yes
-  _enable_lto_bootstrap=yes
   _enable_objc=yes
   _enable_plugin=yes
   _enable_rust=no
 else
   _enable_ada=no
+  _enable_doc=no
   _enable_fortran=no
   _enable_gdb=no
   _enable_jit=no
   _enable_lto=yes
-  _enable_lto_bootstrap=no
   _enable_objc=no
   _enable_plugin=no
   _enable_rust=no
@@ -53,7 +53,7 @@ pkgname=(
 )
 _pkgver=17.0.0
 _rc=""
-_snapshot=20261206
+_snapshot=20261213
 if [[ -z ${_rc} && -z ${_snapshot} ]]; then
   pkgver=${_pkgver}
   _sourcedir=gcc-${pkgver}
@@ -83,22 +83,20 @@ makedepends=(
   "${MINGW_PACKAGE_PREFIX}-gcc"
   $([[ "$_enable_ada" == "yes" ]] && echo "${MINGW_PACKAGE_PREFIX}-gcc-ada")
   $([[ "$_enable_rust" == "yes" ]] && echo "${MINGW_PACKAGE_PREFIX}-gcc-rust")
-  "${MINGW_PACKAGE_PREFIX}-autotools"
   "${MINGW_PACKAGE_PREFIX}-binutils"
   "${MINGW_PACKAGE_PREFIX}-crt"
   "${MINGW_PACKAGE_PREFIX}-headers"
   "${MINGW_PACKAGE_PREFIX}-gmp"
   "${MINGW_PACKAGE_PREFIX}-isl"
-  "${MINGW_PACKAGE_PREFIX}-libiconv"
   "${MINGW_PACKAGE_PREFIX}-mpc"
   "${MINGW_PACKAGE_PREFIX}-mpfr"
   $([[ "$_enable_gdb" == "yes" ]] && echo "${MINGW_PACKAGE_PREFIX}-python")
-  "${MINGW_PACKAGE_PREFIX}-texinfo"
+  $([[ "$_enable_doc" == "yes" ]] && echo "${MINGW_PACKAGE_PREFIX}-texinfo")
   "${MINGW_PACKAGE_PREFIX}-windows-default-manifest"
   "${MINGW_PACKAGE_PREFIX}-winpthreads"
   "${MINGW_PACKAGE_PREFIX}-zlib"
   "${MINGW_PACKAGE_PREFIX}-zstd"
-  $([[ -z ${_snapshot} ]] || echo 'flex' 'bison')
+  $([[ -z ${_snapshot} ]] || echo 'bison' 'flex')
 )
 options=('!emptydirs')
 source=(
@@ -113,7 +111,7 @@ source=(
   1000-MSYS2-Set-STANDARD_STARTFILE_PREFIX_1-to-lib.patch
   3001-fix-codeview-crashes.patch
 )
-sha256sums=('9a1b65e904f1120d4ce3de633fdfd1784f6e85f0023cb82e9a033bf6b7c62247'
+sha256sums=('ac3fcd81d22070cd870548d6b9cac088bd7b535378b0433c5c9abf18b4eb9bce'
             'bce81824fc89e5e62cca350de4c17a27e27a18a1a1ad5ca3492aec1fc5af3234'
             '3fc35067823f87e48dd3bfd265e7593000dc110fa9ad5f16c81b896765fc897a'
             'e98805ead7d78ee2a92f237894c4b2b7ddc1688e1b517d8c04f28d440202e40f'
@@ -165,7 +163,7 @@ prepare() {
   apply_patch_with_msg \
     3001-fix-codeview-crashes.patch
 
-  autoreconf -fiv
+  # Do not run autoreconf. When patching configure.ac, update configure as well.
 }
 
 build() {
@@ -203,9 +201,6 @@ build() {
   fi
   if [ "$_enable_lto" == "yes" ]; then
     _languages+=",lto"
-    if [ "$_enable_lto_bootstrap" == "yes" ]; then
-      _extra_config+=("--with-build-config=bootstrap-lto-lean")
-    fi
   else
     _extra_config+=("--disable-lto")
   fi
@@ -250,7 +245,6 @@ build() {
     --disable-libssp \
     --disable-multilib \
     --disable-rpath \
-    --disable-win32-registry \
     --disable-nls \
     --disable-werror \
     --disable-symvers \
@@ -278,7 +272,11 @@ build() {
 _pick() {
   local p="$1" f d; shift
   for f; do
-    d="${srcdir}/${p}/${f#${pkgdir}/}"
+    if [[ ${f} == share/info/* && ! -e ${f} ]]; then
+      warning "File '${f}' not found, skipping"
+      continue
+    fi
+    d="${srcdir}/${p}/${f}"
     mkdir -vp "$(dirname "${d}")"
     mv -v "${f}" "${d}"
     rmdir -vp --ignore-fail-on-non-empty "$(dirname "${f}")"
@@ -390,8 +388,7 @@ package_gcc() {
     fi
 
     _pick libatomic bin/libatomic*
-    _pick libatomic lib/libatomic{.dll,}.a
-    _pick libatomic lib/libatomic_asneeded.a
+    _pick libatomic lib/libatomic*.a
 
     # Note: static libraries and import libraries of core runtime libraries (lib{gcc,stdc++})
     # are currently packed into gcc to keep them as small as possible.
@@ -506,9 +503,7 @@ package_gcc-fortran() {
   _install_RLE
 }
 
-# TODO: depends on all gcc libraries like Arch
-# Have to wait all old packages depending on gcc-libs are rebuilt to depend on cc-libs, can be check with:
-# `LANG=C pacman -Si | grep -E '^(Name|Depends On)' | awk '/^Name/ {name=$3} /^Depends On/ && /gcc-libs/ {print name}'`
+# TODO: Consider depending on all GCC runtime libraries, as Arch does.
 package_gcc-libs() {
   pkgdesc="Runtime libraries shipped by GCC (mingw-w64)"
   depends=(
