@@ -1,6 +1,6 @@
 pkgbase = gcc
 	pkgdesc = The GNU Compiler Collection
-	pkgver = 17.0.0+20261206
+	pkgver = 17.0.0+20261213
 	pkgrel = 1.v3
 	url = https://gcc.gnu.org/
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = gcc
 	makedepends = flex
 	makedepends = bison
 	options = !emptydirs
-	source = https://gcc.gnu.org/pub/gcc/snapshots/17-20261206/gcc-17-20261206.tar.xz
+	source = https://gcc.gnu.org/pub/gcc/snapshots/17-20261213/gcc-17-20261213.tar.xz
 	source = 0003-Cygwin-use-SysV-ABI-on-x86_64.patch
 	source = 0004-Cygwin-add-dummy-pthread-tsaware-and-large-address-a.patch
 	source = 0005-Cygwin-handle-dllimport-properly-in-medium-model-V2.patch
@@ -37,8 +37,7 @@ pkgbase = gcc
 	source = 0404-fix-build-opts.patch
 	source = 0950-11.2.0-configure-msys2.patch
 	source = 0951-11.2.0-msys2-spec.patch
-	source = 9901-lto-Initialize-fdecoded_options-to-avoid-Wmaybe-unin.patch
-	sha256sums = 9a1b65e904f1120d4ce3de633fdfd1784f6e85f0023cb82e9a033bf6b7c62247
+	sha256sums = ac3fcd81d22070cd870548d6b9cac088bd7b535378b0433c5c9abf18b4eb9bce
 	sha256sums = 40871b6750e393b7627dc039c3460b39894fb7bb2514c71b39a1f163fe8e3f30
 	sha256sums = de93958671c8230c2df79f7da7c406d4e0dfc53e119e9cb04ca44b8a02806671
 	sha256sums = 10365122aa55cdc32c4ff502a14229cb50ddf2b6a4b70521665ef2d6cb182c5a
@@ -56,11 +55,10 @@ pkgbase = gcc
 	sha256sums = 25d1b2d4cd985cdf3e140b9724fd0c10590a7d06519aef6391c3f3029bffd6eb
 	sha256sums = 646b6e802e46f932fa793e0e9348c7c98064e46a9bac76f4ad258b66b2b3bba9
 	sha256sums = 82bc03f43fd7e103c1373433340d6654cbc771723db54430b18eff48a3935a45
-	sha256sums = 1c53d9b7a7e5028cf4c49986d17240b2873f6c50bef8c5a197ec87982f562fa2
 
 pkgname = gcc
 	pkgdesc = The GNU Compiler Collection - C and C++ frontends
-	depends = gcc-libs=17.0.0+20261206-1.v3
+	depends = gcc-libs=17.0.0+20261213-1.v3
 	depends = binutils
 	depends = gmp
 	depends = isl
