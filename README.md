@@ -48,6 +48,8 @@ Currently only packages listed in [`packages.yml`](packages.yml) are built. Feel
   2. **Build** (`windows-latest`): Applies [`.github/scripts/package-overrides.sh`](.github/scripts/package-overrides.sh) (`pkgrel+=.v3...`, `arch=('x86_64')`) and builds each queue in MSYS2, feeding earlier outputs in a queue into a local repository for downstream packages.
   3. **Publish** (`ubuntu-latest`, `main` only): Uploads new package archives to the `nightly` release, updates the databases, then commits the databases and `.SRCINFO` files to the `repo` branch.
 
+For a manual run, enter `A:B,C:D` in `optional_deps` to add `B` to `A`'s optional dependencies and `D` to `C`'s for that run only. Use package bases from `packages.yml`. This lets `A` build before `B` when a usable version of the dependency is already available.
+
 ## License
 
 Repository scripts and packaging configuration are licensed under the [BSD 3-Clause License](LICENSE). Individual upstream packages and patches retain their respective licenses.

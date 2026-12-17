@@ -222,9 +222,18 @@ if __name__ == "__main__":
     if args.checkout_paths:
         checkout_paths(packages)
     else:
-        unknown = set(args.simulate or ()) - {p["pkgbase"] for p in packages}
+        by_base = {package["pkgbase"]: package for package in packages}
+        unknown = set(args.simulate or ()) - by_base.keys()
         if unknown:
             parser.error("unknown pkgbase: " + ", ".join(sorted(unknown)))
+        if extra := os.environ.get("OPTIONAL_DEPS", "").strip():
+            for pair in extra.split(","):
+                base, _, dep = map(str.strip, pair.partition(":"))
+                if not base or not dep or ":" in dep:
+                    parser.error(f"expected pkgbase:dependency in optional_deps, got {pair!r}")
+                if base not in by_base or dep not in by_base:
+                    parser.error(f"unknown pkgbase in optional_deps: {pair!r}")
+                by_base[base]["optional_deps"].append(dep)
         directory = args.sync_db_dir or Path("/var/lib/pacman/sync")
         if args.sync_db_dir is None and os.name == "nt":
             directory = Path(subprocess.check_output(["cygpath", "-w", directory.as_posix()], text=True).strip())
