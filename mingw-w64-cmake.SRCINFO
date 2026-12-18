@@ -1,7 +1,7 @@
 pkgbase = mingw-w64-cmake
 	pkgdesc = A cross-platform open-source make system
 	pkgver = 4.5.1
-	pkgrel = 2.v3
+	pkgrel = 3.v3
 	url = https://www.cmake.org/
 	arch = x86_64
 	license = spdx:MIT
@@ -33,12 +33,14 @@ pkgbase = mingw-w64-cmake
 	source = 0003-fix-find-python-on-mingw-aarch64.patch
 	source = 0004-FindMPI-Parse-arguments-that-are-surrounded-by-singl.patch
 	source = 0005-Default-to-ninja-generator.patch
+	source = 0006-default-to-no-python-registry.patch
 	sha256sums = a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e
 	sha256sums = 353bb5d040de06dcb7c88d760e1b0d15570062c0130fda7027c30b0509640d68
 	sha256sums = 07186453f5ca61c0ecffb0c389a850fa40b1882057ff626f0ff5f7183c7864c2
 	sha256sums = efe71f67e07c82531e6089fc3cb1255494d4b3382bd695a228e5310093469acd
 	sha256sums = 36dc88051878627022aa77324db9fc770f13206c7593c5e24d7880dc8ce51356
 	sha256sums = 84629ed0e5782f7983aa346fd99c51a499af9e425a7c0639cb13e154df391eb3
+	sha256sums = 8f1c601a8b0b8ba851a648af933e4dc38dceeae858ed3eb8cff07bbca3b6daf3
 
 pkgname = mingw-w64-ucrt-x86_64-cmake
 	pkgdesc = A cross-platform open-source make system (mingw-w64)
@@ -59,7 +61,3 @@ pkgname = mingw-w64-ucrt-x86_64-cmake-gui
 
 pkgname = mingw-w64-ucrt-x86_64-cmake-docs
 	pkgdesc = A cross-platform open-source make system (documentation) (mingw-w64)
-	depends = 
-	provides = mingw-w64-ucrt-x86_64-cmake-doc-qt
-	conflicts = mingw-w64-ucrt-x86_64-cmake-doc-qt
-	replaces = mingw-w64-ucrt-x86_64-cmake-doc-qt
