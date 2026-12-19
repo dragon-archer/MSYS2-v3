@@ -1,0 +1,51 @@
+From a5447394749130d2133c5a623ced02308a803f0f Mon Sep 17 00:00:00 2001
+From: Zhongteng Gui <dragon-archer@outlook.com>
+Date: Fri, 18 Dec 2026 11:00:16 +0800
+Subject: [PATCH] libstdc++: Enable Filesystem TS by default for Cygwin
+
+Both Cygwin[1] and MSYS2[2] have enabled this for a long time.
+
+[1]: https://cygwin.com/cgit/cygwin-packages/gcc/tree/gcc.cygport?id=fd6b75538a#n181
+[2]: https://github.com/msys2/MSYS2-packages/blob/715c9151d1/gcc/PKGBUILD#L191
+
+libstdc++-v3/ChangeLog:
+
+	* acinclude.m4 (GLIBCXX_ENABLE_FILESYSTEM_TS): Enable by default
+	for Cygwin.
+	* configure: Regenerate.
+
+Signed-off-by: Zhongteng Gui <dragon-archer@outlook.com>
+---
+ libstdc++-v3/acinclude.m4 | 2 +-
+ libstdc++-v3/configure    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/libstdc++-v3/acinclude.m4 b/libstdc++-v3/acinclude.m4
+index 7b491d36113..3d39ef94001 100644
+--- a/libstdc++-v3/acinclude.m4
++++ b/libstdc++-v3/acinclude.m4
+@@ -4764,7 +4764,7 @@ AC_DEFUN([GLIBCXX_ENABLE_FILESYSTEM_TS], [
+       solaris*)
+         enable_libstdcxx_filesystem_ts=yes
+         ;;
+-      mingw*)
++      mingw* | cygwin*)
+         enable_libstdcxx_filesystem_ts=yes
+         ;;
+       *)
+diff --git a/libstdc++-v3/configure b/libstdc++-v3/configure
+index 005795fe59e..abb95cd3a9f 100755
+--- a/libstdc++-v3/configure
++++ b/libstdc++-v3/configure
+@@ -52159,7 +52159,7 @@ $as_echo_n "checking whether to build Filesystem TS support... " >&6; }
+       solaris*)
+         enable_libstdcxx_filesystem_ts=yes
+         ;;
+-      mingw*)
++      mingw* | cygwin*)
+         enable_libstdcxx_filesystem_ts=yes
+         ;;
+       *)
+-- 
+2.56.1.windows.2
+

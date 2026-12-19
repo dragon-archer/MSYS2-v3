@@ -1,13 +1,14 @@
 # Vendored `gcc`
 
 - Based on [GCC for Windows](https://github.com/dragon-archer/gcc-for-windows).
-- Build with latest GCC snapshot (currently 17.0.0-20261213).
 - Added `--with-pkgversion` and `--with-bugurl` to avoid confusion.
 - Defaults to `-march=x86-64-v3` instead of `-march=nocona -msahf`.
-- Adjusted `pkgver` related logic to enable build from snapshot.
 
 Inherited changes from [GCC for Windows's msys2 variant](https://github.com/dragon-archer/gcc-for-windows/tree/main/msys2)
+- Build with latest GCC snapshot (currently 17.0.0-20261213).
 - Enable `STAGE1_CFLAGS="-O2"` to speed up.
+- Adjusted `pkgver` related logic to enable build from snapshot.
+- Did some cleanups
 - Drop `0002-add-m-no-align-vector-insn-option-for-i386.patch`
   > Has been fixed upstream in r17-4650-g4a0bca2e9e9193
 - Drop `0101-Cygwin-enable-libgccjit-not-just-for-MingW.patch`
