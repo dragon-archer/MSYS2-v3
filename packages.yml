@@ -15,6 +15,7 @@ msys2:
   meson:
   mpc:
   mpfr:
+  msys2-w32api-runtime:
   openssl:
   pacman:
     vendored: true
