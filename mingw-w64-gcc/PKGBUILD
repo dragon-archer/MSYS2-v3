@@ -53,7 +53,7 @@ pkgname=(
 )
 _pkgver=17.0.0
 _rc=""
-_snapshot=20261213
+_snapshot=20261220
 if [[ -z ${_rc} && -z ${_snapshot} ]]; then
   pkgver=${_pkgver}
   _sourcedir=gcc-${pkgver}
@@ -83,19 +83,8 @@ makedepends=(
   "${MINGW_PACKAGE_PREFIX}-gcc"
   $([[ "$_enable_ada" == "yes" ]] && echo "${MINGW_PACKAGE_PREFIX}-gcc-ada")
   $([[ "$_enable_rust" == "yes" ]] && echo "${MINGW_PACKAGE_PREFIX}-gcc-rust")
-  "${MINGW_PACKAGE_PREFIX}-binutils"
-  "${MINGW_PACKAGE_PREFIX}-crt"
-  "${MINGW_PACKAGE_PREFIX}-headers"
-  "${MINGW_PACKAGE_PREFIX}-gmp"
-  "${MINGW_PACKAGE_PREFIX}-isl"
-  "${MINGW_PACKAGE_PREFIX}-mpc"
-  "${MINGW_PACKAGE_PREFIX}-mpfr"
   $([[ "$_enable_gdb" == "yes" ]] && echo "${MINGW_PACKAGE_PREFIX}-python")
   $([[ "$_enable_doc" == "yes" ]] && echo "${MINGW_PACKAGE_PREFIX}-texinfo")
-  "${MINGW_PACKAGE_PREFIX}-windows-default-manifest"
-  "${MINGW_PACKAGE_PREFIX}-winpthreads"
-  "${MINGW_PACKAGE_PREFIX}-zlib"
-  "${MINGW_PACKAGE_PREFIX}-zstd"
   $([[ -z ${_snapshot} ]] || echo 'bison' 'flex')
 )
 options=('!emptydirs')
@@ -111,7 +100,7 @@ source=(
   1000-MSYS2-Set-STANDARD_STARTFILE_PREFIX_1-to-lib.patch
   3001-fix-codeview-crashes.patch
 )
-sha256sums=('ac3fcd81d22070cd870548d6b9cac088bd7b535378b0433c5c9abf18b4eb9bce'
+sha256sums=('ddd3acc4d057f18f60c41df0c89af6c3ce8dfc8176baeef478b8b79c061acf20'
             'bce81824fc89e5e62cca350de4c17a27e27a18a1a1ad5ca3492aec1fc5af3234'
             '3fc35067823f87e48dd3bfd265e7593000dc110fa9ad5f16c81b896765fc897a'
             'e98805ead7d78ee2a92f237894c4b2b7ddc1688e1b517d8c04f28d440202e40f'
@@ -250,6 +239,7 @@ build() {
     --disable-symvers \
     --with-system-zlib \
     --with-isl \
+    --with-zstd \
     --with-pkgversion="Rev${pkgrel%%.*}, Built by MSYS2-v3 project" \
     --with-bugurl="https://github.com/dragon-archer/MSYS2-v3/issues" \
     "${_extra_config[@]}"
@@ -333,10 +323,7 @@ package_gcc() {
   provides=("${MINGW_PACKAGE_PREFIX}-cc")
   conflicts=(
     $([[ "$_enable_ada" == "yes" ]] || echo "${MINGW_PACKAGE_PREFIX}-gcc-ada")
-    $([[ "$_enable_fortran" == "yes" ]] || echo \
-      "${MINGW_PACKAGE_PREFIX}-gcc-fortran" \
-      "${MINGW_PACKAGE_PREFIX}-gcc-libgfortran" \
-      "${MINGW_PACKAGE_PREFIX}-libgfortran")
+    $([[ "$_enable_fortran" == "yes" ]] || echo "${MINGW_PACKAGE_PREFIX}-gcc-fortran")
     $([[ "$_enable_jit" == "yes" ]] || echo "${MINGW_PACKAGE_PREFIX}-libgccjit")
     $([[ "$_enable_lto" == "yes" ]] || echo \
       "${MINGW_PACKAGE_PREFIX}-gcc-lto-dump" \
@@ -451,7 +438,7 @@ package_gcc() {
     sed -i 's|%GCC_NAME%|gcc-'${_pkgver}'|g' "${pkgdir}${MINGW_PREFIX}/etc/gdbinit"
 
     # byte-compile python libraries
-    python -m compileall -o 0 -o 1 "${pkgdir}${MINGW_PREFIX}/share/gcc-${_pkgver}/"
+    python -m compileall -o 0 -o 1 -s "${pkgdir}" "${pkgdir}${MINGW_PREFIX}/share/gcc-${_pkgver}/"
   else
     rm -v "${pkgdir}${MINGW_PREFIX}/lib/libstdc++.dll.a-gdb.py"
     rm -vrf "${pkgdir}${MINGW_PREFIX}/share/gcc-${_pkgver}/"

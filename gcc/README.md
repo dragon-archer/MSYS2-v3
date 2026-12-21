@@ -5,7 +5,7 @@
 - Defaults to `-march=x86-64-v3` instead of `-march=nocona -msahf`.
 
 Inherited changes from [GCC for Windows's msys2 variant](https://github.com/dragon-archer/gcc-for-windows/tree/main/msys2)
-- Build with latest GCC snapshot (currently 17.0.0-20261213).
+- Build with latest GCC snapshot (currently 17.0.0-20261220).
 - Enable `STAGE1_CFLAGS="-O2"` to speed up.
 - Adjusted `pkgver` related logic to enable build from snapshot.
 - Did some cleanups
