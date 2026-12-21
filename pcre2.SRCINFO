@@ -1,0 +1,45 @@
+pkgbase = pcre2
+	pkgdesc = A library that implements Perl 5-style regular expressions
+	pkgver = 10.50
+	pkgrel = 1.v3
+	url = https://www.pcre.org/
+	arch = x86_64
+	license = spdx:BSD-3-Clause WITH PCRE2-exception
+	makedepends = autotools
+	makedepends = gcc
+	makedepends = libbz2-devel
+	makedepends = libreadline-devel
+	makedepends = zlib-devel
+	source = https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2
+	source = https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2.sig
+	validpgpkeys = A95536204A3BB489715231282A98E77EB6F24CA8
+	sha256sums = 7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d
+	sha256sums = SKIP
+
+pkgname = pcre2
+	depends = libpcre2_8=10.50
+	depends = libpcre2_16=10.50
+	depends = libpcre2_32=10.50
+	depends = libpcre2posix=10.50
+	depends = libreadline
+	depends = libbz2
+	depends = zlib
+
+pkgname = libpcre2_8
+	depends = gcc-libs
+
+pkgname = libpcre2_16
+	depends = gcc-libs
+
+pkgname = libpcre2_32
+	depends = gcc-libs
+
+pkgname = libpcre2posix
+	depends = libpcre2_8=10.50
+
+pkgname = pcre2-devel
+	pkgdesc = PCRE headers and libraries
+	depends = libpcre2_8=10.50
+	depends = libpcre2_16=10.50
+	depends = libpcre2_32=10.50
+	depends = libpcre2posix=10.50

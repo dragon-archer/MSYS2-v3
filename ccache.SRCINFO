@@ -1,0 +1,25 @@
+pkgbase = ccache
+	pkgdesc = A compiler cache
+	pkgver = 4.14.4
+	pkgrel = 2.v3
+	url = https://ccache.dev/
+	arch = x86_64
+	license = spdx:GPL-3.0-or-later
+	checkdepends = doctest
+	makedepends = cmake
+	makedepends = gcc
+	makedepends = libxxhash-devel
+	makedepends = libzstd-devel
+	makedepends = ninja
+	depends = fmt
+	depends = gcc-libs
+	depends = libblake3
+	depends = libxxhash
+	depends = libzstd
+	source = https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4.tar.xz
+	source = https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4.tar.xz.minisig
+	validpgpkeys = 5A939A71A46792CF57866A51996DDA075594ADB8
+	sha256sums = 0f07db5da857f9aec867069799f643c8c44f11318521bfcaeb5633159f57310b
+	sha256sums = 66387a05a924d594654b8e5bdf2ff0141bfb4e67baf6f960f7d3592687dfd190
+
+pkgname = ccache

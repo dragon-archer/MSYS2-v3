@@ -1,7 +1,7 @@
 pkgbase = git
 	pkgdesc = The fast distributed version control system
-	pkgver = 2.56.1
-	pkgrel = 2.v3
+	pkgver = 2.98.0
+	pkgrel = 1.v3
 	url = https://git-scm.com/
 	arch = x86_64
 	license = spdx:GPL-2.0-only
@@ -19,14 +19,14 @@ pkgbase = git
 	makedepends = rust
 	makedepends = xmlto
 	makedepends = zlib-devel
-	source = https://github.com/git/git/archive/v2.56.1.tar.gz
+	source = https://github.com/git/git/archive/v2.98.0.tar.gz
 	source = git-1.8.4-msys2.patch
 	source = git-2.3.5-mingw-pwd.patch
 	source = git-2.8.2-Cygwin-Allow-DOS-paths.patch
 	source = git-tcsh-completion-fixes.patch
 	source = git-2.43.0-git-gui.patch
 	source = 0001-aspell.patch
-	sha256sums = 7352791502f1b9745e7414e15e4ae9b7bb4773428b9a1b4f7beb3fdd1073aba4
+	sha256sums = a8e1aa312fd1f1651e48a151b66f9d0679a7ab35834710c6a4199cd021d9ae44
 	sha256sums = 9bc4da5022c5004c4c5b45417b25c6636ddf0ac338574a624c2c775d4394546d
 	sha256sums = 336159815092f503e0254ebbbea2b637ffc09a36217c4c644167b86852568272
 	sha256sums = 148a2c45de2c8bb2dfffc96bd40523f860a4b13f4e661609636158b7b3bc930b
@@ -48,41 +48,41 @@ pkgname = git
 
 pkgname = gitk
 	pkgdesc = Git repository browser
-	depends = git=2.56.1-2.v3
+	depends = git=2.98.0-1.v3
 	depends = tcl
 
 pkgname = gitweb
 	pkgdesc = Git web interface
-	depends = git=2.56.1-2.v3
+	depends = git=2.98.0-1.v3
 	depends = perl
 
 pkgname = git-archimport
 	pkgdesc = Import an Arch repository into Git
-	depends = git=2.56.1-2.v3
-	depends = git-perl=2.56.1-2.v3
+	depends = git=2.98.0-1.v3
+	depends = git-perl=2.98.0-1.v3
 
 pkgname = git-cvs
 	pkgdesc = CVS support for Git
-	depends = git=2.56.1-2.v3
-	depends = git-perl=2.56.1-2.v3
+	depends = git=2.98.0-1.v3
+	depends = git-perl=2.98.0-1.v3
 	depends = perl-dbi
 
 pkgname = git-doc-man
 
 pkgname = git-gui
 	pkgdesc = Git GUI tool
-	depends = git=2.56.1-2.v3
+	depends = git=2.98.0-1.v3
 	depends = tcl
 	optdepends = aspell: spell checking
 
 pkgname = git-p4
 	pkgdesc = Perforce support for Git
-	depends = git=2.56.1-2.v3
+	depends = git=2.98.0-1.v3
 	depends = python
 
 pkgname = git-perl
 	pkgdesc = Perl module for Git
-	depends = git=2.56.1-2.v3
+	depends = git=2.98.0-1.v3
 	depends = perl
 	depends = perl-error
 	depends = perl-libwww
@@ -90,14 +90,14 @@ pkgname = git-perl
 
 pkgname = git-send-email
 	pkgdesc = Send patch emails with git
-	depends = git=2.56.1-2.v3
-	depends = git-perl=2.56.1-2.v3
+	depends = git=2.98.0-1.v3
+	depends = git-perl=2.98.0-1.v3
 	depends = perl-authen-sasl
 	depends = perl-mime-tools
 	depends = perl-net-smtp-ssl
 
 pkgname = git-svn
 	pkgdesc = Subversion support for Git
-	depends = git=2.56.1-2.v3
-	depends = git-perl=2.56.1-2.v3
+	depends = git=2.98.0-1.v3
+	depends = git-perl=2.98.0-1.v3
 	depends = subversion
