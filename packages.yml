@@ -1,6 +1,7 @@
 msys2:
   binutils:
   bzip2:
+  ccache:
   isl:
   gcc:
     vendored: true
@@ -26,6 +27,7 @@ mingw:
   mingw-w64-7zip:
   mingw-w64-binutils:
   mingw-w64-bzip2:
+  mingw-w64-ccache:
   mingw-w64-cmake:
   mingw-w64-crt:
   mingw-w64-expat:
