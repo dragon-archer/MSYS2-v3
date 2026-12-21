@@ -1,29 +1,18 @@
 pkgbase = mingw-w64-gcc
 	pkgdesc = The GNU Compiler Collection (mingw-w64)
-	pkgver = 17.0.0+20261213
+	pkgver = 17.0.0+20261220
 	pkgrel = 1.v3
 	url = https://gcc.gnu.org
 	arch = x86_64
 	license = spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later
 	makedepends = mingw-w64-ucrt-x86_64-gcc
 	makedepends = mingw-w64-ucrt-x86_64-gcc-ada
-	makedepends = mingw-w64-ucrt-x86_64-binutils
-	makedepends = mingw-w64-ucrt-x86_64-crt
-	makedepends = mingw-w64-ucrt-x86_64-headers
-	makedepends = mingw-w64-ucrt-x86_64-gmp
-	makedepends = mingw-w64-ucrt-x86_64-isl
-	makedepends = mingw-w64-ucrt-x86_64-mpc
-	makedepends = mingw-w64-ucrt-x86_64-mpfr
 	makedepends = mingw-w64-ucrt-x86_64-python
 	makedepends = mingw-w64-ucrt-x86_64-texinfo
-	makedepends = mingw-w64-ucrt-x86_64-windows-default-manifest
-	makedepends = mingw-w64-ucrt-x86_64-winpthreads
-	makedepends = mingw-w64-ucrt-x86_64-zlib
-	makedepends = mingw-w64-ucrt-x86_64-zstd
 	makedepends = bison
 	makedepends = flex
 	options = !emptydirs
-	source = https://gcc.gnu.org/pub/gcc/snapshots/17-20261213/gcc-17-20261213.tar.xz
+	source = https://gcc.gnu.org/pub/gcc/snapshots/17-20261220/gcc-17-20261220.tar.xz
 	source = gdbinit
 	source = 0003-Windows-Follow-Posix-dir-exists-semantics-more-close.patch
 	source = 0012-Handle-spaces-in-path-for-default-manifest.patch
@@ -37,7 +26,7 @@ pkgbase = mingw-w64-gcc
 	validpgpkeys = 86CFFCA918CF3AF47147588051E8B148A9999C34
 	validpgpkeys = 13975A70E63C361C73AE69EF6EEB81F8981C74C7
 	validpgpkeys = D3A93CAD751C2AF4F8C7AD516C35B99309B5FA62
-	sha256sums = ac3fcd81d22070cd870548d6b9cac088bd7b535378b0433c5c9abf18b4eb9bce
+	sha256sums = ddd3acc4d057f18f60c41df0c89af6c3ce8dfc8176baeef478b8b79c061acf20
 	sha256sums = bce81824fc89e5e62cca350de4c17a27e27a18a1a1ad5ca3492aec1fc5af3234
 	sha256sums = 3fc35067823f87e48dd3bfd265e7593000dc110fa9ad5f16c81b896765fc897a
 	sha256sums = e98805ead7d78ee2a92f237894c4b2b7ddc1688e1b517d8c04f28d440202e40f
@@ -51,8 +40,8 @@ pkgbase = mingw-w64-gcc
 pkgname = mingw-w64-ucrt-x86_64-cc-libs
 	pkgdesc = GCC C++ Standard Library (mingw-w64)
 	groups = mingw-w64-ucrt-x86_64-toolchain
-	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261213-1.v3
-	depends = mingw-w64-ucrt-x86_64-libstdc++=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261220-1.v3
+	depends = mingw-w64-ucrt-x86_64-libstdc++=17.0.0+20261220-1.v3
 
 pkgname = mingw-w64-ucrt-x86_64-gcc
 	pkgdesc = The GNU Compiler Collection - C and C++ frontends (mingw-w64)
@@ -62,8 +51,8 @@ pkgname = mingw-w64-ucrt-x86_64-gcc
 	depends = mingw-w64-ucrt-x86_64-gmp
 	depends = mingw-w64-ucrt-x86_64-headers
 	depends = mingw-w64-ucrt-x86_64-isl
-	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261213-1.v3
-	depends = mingw-w64-ucrt-x86_64-libstdc++=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261220-1.v3
+	depends = mingw-w64-ucrt-x86_64-libstdc++=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-mpc
 	depends = mingw-w64-ucrt-x86_64-mpfr
 	depends = mingw-w64-ucrt-x86_64-windows-default-manifest
@@ -78,10 +67,10 @@ pkgname = mingw-w64-ucrt-x86_64-gcc
 
 pkgname = mingw-w64-ucrt-x86_64-gcc-ada
 	pkgdesc = Ada frontend for GCC (GNAT) (mingw-w64)
-	depends = mingw-w64-ucrt-x86_64-gcc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-gcc=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-gmp
 	depends = mingw-w64-ucrt-x86_64-isl
-	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-libwinpthread
 	depends = mingw-w64-ucrt-x86_64-mpc
 	depends = mingw-w64-ucrt-x86_64-mpfr
@@ -91,10 +80,10 @@ pkgname = mingw-w64-ucrt-x86_64-gcc-ada
 pkgname = mingw-w64-ucrt-x86_64-gcc-fortran
 	pkgdesc = Fortran frontend for GCC (mingw-w64)
 	license = spdx:GPL-3.0-or-later
-	depends = mingw-w64-ucrt-x86_64-gcc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-gcc=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-gmp
 	depends = mingw-w64-ucrt-x86_64-isl
-	depends = mingw-w64-ucrt-x86_64-libgfortran=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgfortran=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-libwinpthread
 	depends = mingw-w64-ucrt-x86_64-mpc
 	depends = mingw-w64-ucrt-x86_64-mpfr
@@ -105,18 +94,18 @@ pkgname = mingw-w64-ucrt-x86_64-gcc-fortran
 
 pkgname = mingw-w64-ucrt-x86_64-gcc-libs
 	pkgdesc = Runtime libraries shipped by GCC (mingw-w64)
-	depends = mingw-w64-ucrt-x86_64-cc-libs=17.0.0+20261213-1.v3
-	depends = mingw-w64-ucrt-x86_64-libatomic=17.0.0+20261213-1.v3
-	depends = mingw-w64-ucrt-x86_64-libgomp=17.0.0+20261213-1.v3
-	depends = mingw-w64-ucrt-x86_64-libquadmath=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-cc-libs=17.0.0+20261220-1.v3
+	depends = mingw-w64-ucrt-x86_64-libatomic=17.0.0+20261220-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgomp=17.0.0+20261220-1.v3
+	depends = mingw-w64-ucrt-x86_64-libquadmath=17.0.0+20261220-1.v3
 
 pkgname = mingw-w64-ucrt-x86_64-gcc-objc
 	pkgdesc = Objective-C frontend for GCC (mingw-w64)
 	license = spdx:GPL-3.0-or-later
-	depends = mingw-w64-ucrt-x86_64-gcc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-gcc=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-gmp
 	depends = mingw-w64-ucrt-x86_64-isl
-	depends = mingw-w64-ucrt-x86_64-libobjc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libobjc=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-libwinpthread
 	depends = mingw-w64-ucrt-x86_64-mpc
 	depends = mingw-w64-ucrt-x86_64-mpfr
@@ -125,7 +114,7 @@ pkgname = mingw-w64-ucrt-x86_64-gcc-objc
 
 pkgname = mingw-w64-ucrt-x86_64-gcc-plugin
 	pkgdesc = Plugin support for GCC (mingw-w64)
-	depends = mingw-w64-ucrt-x86_64-gcc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-gcc=17.0.0+20261220-1.v3
 	conflicts = mingw-w64-ucrt-x86_64-gcc<16.1.0-7
 
 pkgname = mingw-w64-ucrt-x86_64-libatomic
@@ -143,8 +132,8 @@ pkgname = mingw-w64-ucrt-x86_64-libgccjit
 	license = spdx:GPL-3.0-or-later
 	depends = mingw-w64-ucrt-x86_64-gmp
 	depends = mingw-w64-ucrt-x86_64-isl
-	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261213-1.v3
-	depends = mingw-w64-ucrt-x86_64-libstdc++=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261220-1.v3
+	depends = mingw-w64-ucrt-x86_64-libstdc++=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-libwinpthread
 	depends = mingw-w64-ucrt-x86_64-mpc
 	depends = mingw-w64-ucrt-x86_64-mpfr
@@ -153,8 +142,8 @@ pkgname = mingw-w64-ucrt-x86_64-libgccjit
 
 pkgname = mingw-w64-ucrt-x86_64-libgfortran
 	pkgdesc = GNU Fortran runtime library shipped by GCC (mingw-w64)
-	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261213-1.v3
-	depends = mingw-w64-ucrt-x86_64-libquadmath=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261220-1.v3
+	depends = mingw-w64-ucrt-x86_64-libquadmath=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-libwinpthread
 	provides = mingw-w64-ucrt-x86_64-fc-libs
 	provides = mingw-w64-ucrt-x86_64-gcc-libgfortran
@@ -170,19 +159,19 @@ pkgname = mingw-w64-ucrt-x86_64-libgomp
 
 pkgname = mingw-w64-ucrt-x86_64-libobjc
 	pkgdesc = Objective-C runtime libraries shipped by GCC (mingw-w64)
-	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-libwinpthread
 	conflicts = mingw-w64-ucrt-x86_64-gcc-objc<16.2.0-4
 
 pkgname = mingw-w64-ucrt-x86_64-libquadmath
 	pkgdesc = GCC Quad-Precision Math Runtime Library (mingw-w64)
 	license = spdx:LGPL-2.1-or-later AND GFDL-1.2-or-later
-	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261220-1.v3
 	conflicts = mingw-w64-ucrt-x86_64-gcc-libs<16.2.0-4
 
 pkgname = mingw-w64-ucrt-x86_64-libstdc++
 	pkgdesc = C++ runtime libraries shipped by GCC (mingw-w64)
-	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-libwinpthread
 	depends = mingw-w64-ucrt-x86_64-tzdata
 	conflicts = mingw-w64-ucrt-x86_64-gcc-libs<16.2.0-4
@@ -192,7 +181,7 @@ pkgname = mingw-w64-ucrt-x86_64-lto-dump
 	license = spdx:GPL-3.0-or-later
 	depends = mingw-w64-ucrt-x86_64-gmp
 	depends = mingw-w64-ucrt-x86_64-isl
-	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261213-1.v3
+	depends = mingw-w64-ucrt-x86_64-libgcc=17.0.0+20261220-1.v3
 	depends = mingw-w64-ucrt-x86_64-libwinpthread
 	depends = mingw-w64-ucrt-x86_64-mpc
 	depends = mingw-w64-ucrt-x86_64-mpfr
