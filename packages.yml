@@ -2,6 +2,8 @@ msys2:
   binutils:
   bzip2:
   ccache:
+  cmake:
+  expat:
   isl:
   gcc:
     vendored: true
@@ -10,14 +12,17 @@ msys2:
   gzip:
   libarchive:
   lz4:
+  meson:
   mpc:
   mpfr:
   openssl:
   pacman:
     vendored: true
     pkgrel: 3
+  pcre2:
   python:
   rsync:
+  sqlite:
   xxhash:
   xz:
   zlib:
