@@ -19,7 +19,6 @@ msys2:
   openssl:
   pacman:
     vendored: true
-    pkgrel: 3
   pcre2:
   python:
   rsync:
