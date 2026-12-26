@@ -1,7 +1,7 @@
 pkgbase = pacman
 	pkgdesc = A library-based package manager with dependency support (MSYS2 port)
 	pkgver = 6.1.0
-	pkgrel = 34.v3.3
+	pkgrel = 35.v3
 	url = https://www.archlinux.org/pacman/
 	arch = x86_64
 	license = spdx:GPL-2.0-or-later
@@ -20,13 +20,13 @@ pkgbase = pacman
 	depends = bash
 	depends = bzip2
 	depends = curl
-	depends = gettext
 	depends = gnupg
 	depends = msys2-keyring
 	depends = pacman-mirrors
 	depends = which
 	depends = xz
 	depends = zstd
+	optdepends = gettext-runtime: localization of pacman scripts
 	backup = etc/pacman.conf
 	backup = etc/makepkg.conf
 	source = pacman::git+https://gitlab.archlinux.org/pacman/pacman.git#commit=e3dc296ba35d5039775c6e53decc7296b3bce396
