@@ -1,6 +1,6 @@
 pkgbase = msys2-w32api-runtime
 	pkgdesc = Win32 API import libs for MSYS2 toolchain
-	pkgver = 14.0.0.r777.g38da246f8
+	pkgver = 14.0.0.r854.g8960fd4f0
 	pkgrel = 1.v3
 	url = https://www.mingw-w64.org
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = msys2-w32api-runtime
 	makedepends = mingw-w64-cross-mingw64-gcc
 	depends = msys2-w32api-headers
 	options = !strip
-	source = mingw-w64::git+https://git.code.sf.net/p/mingw-w64/mingw-w64#commit=38da246f8b5ba7bf4a8c7f01fca63febd2de53a1
-	sha256sums = d0ea6ec2d56a34e37f16274873926cea86c1159b1b910d33140f7b7bba2af661
+	source = mingw-w64::git+https://git.code.sf.net/p/mingw-w64/mingw-w64#commit=8960fd4f07d16fce0c1217a1da701b74c1b39998
+	sha256sums = e5ff5c7d5e6af8417728d4b047fe0bfcbc228d32c3eb492c5237637794379e1e
 
 pkgname = msys2-w32api-runtime
