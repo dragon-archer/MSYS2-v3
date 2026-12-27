@@ -1,14 +1,14 @@
 pkgbase = git
 	pkgdesc = The fast distributed version control system
 	pkgver = 2.98.0
-	pkgrel = 1.v3
+	pkgrel = 2.v3
 	url = https://git-scm.com/
 	arch = x86_64
 	license = spdx:GPL-2.0-only
-	makedepends = asciidoc
+	makedepends = asciidoctor
 	makedepends = autotools
-	makedepends = docbook-xml
 	makedepends = docbook-xsl
+	makedepends = docbook-xsl-ns
 	makedepends = gcc
 	makedepends = libexpat-devel
 	makedepends = libcurl-devel
@@ -48,41 +48,41 @@ pkgname = git
 
 pkgname = gitk
 	pkgdesc = Git repository browser
-	depends = git=2.98.0-1.v3
+	depends = git=2.98.0-2.v3
 	depends = tcl
 
 pkgname = gitweb
 	pkgdesc = Git web interface
-	depends = git=2.98.0-1.v3
+	depends = git=2.98.0-2.v3
 	depends = perl
 
 pkgname = git-archimport
 	pkgdesc = Import an Arch repository into Git
-	depends = git=2.98.0-1.v3
-	depends = git-perl=2.98.0-1.v3
+	depends = git=2.98.0-2.v3
+	depends = git-perl=2.98.0-2.v3
 
 pkgname = git-cvs
 	pkgdesc = CVS support for Git
-	depends = git=2.98.0-1.v3
-	depends = git-perl=2.98.0-1.v3
+	depends = git=2.98.0-2.v3
+	depends = git-perl=2.98.0-2.v3
 	depends = perl-dbi
 
 pkgname = git-doc-man
 
 pkgname = git-gui
 	pkgdesc = Git GUI tool
-	depends = git=2.98.0-1.v3
+	depends = git=2.98.0-2.v3
 	depends = tcl
 	optdepends = aspell: spell checking
 
 pkgname = git-p4
 	pkgdesc = Perforce support for Git
-	depends = git=2.98.0-1.v3
+	depends = git=2.98.0-2.v3
 	depends = python
 
 pkgname = git-perl
 	pkgdesc = Perl module for Git
-	depends = git=2.98.0-1.v3
+	depends = git=2.98.0-2.v3
 	depends = perl
 	depends = perl-error
 	depends = perl-libwww
@@ -90,14 +90,14 @@ pkgname = git-perl
 
 pkgname = git-send-email
 	pkgdesc = Send patch emails with git
-	depends = git=2.98.0-1.v3
-	depends = git-perl=2.98.0-1.v3
+	depends = git=2.98.0-2.v3
+	depends = git-perl=2.98.0-2.v3
 	depends = perl-authen-sasl
 	depends = perl-mime-tools
 	depends = perl-net-smtp-ssl
 
 pkgname = git-svn
 	pkgdesc = Subversion support for Git
-	depends = git=2.98.0-1.v3
-	depends = git-perl=2.98.0-1.v3
+	depends = git=2.98.0-2.v3
+	depends = git-perl=2.98.0-2.v3
 	depends = subversion
