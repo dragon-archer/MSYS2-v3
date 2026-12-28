@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-zlib
 	pkgver = 1.4
-	pkgrel = 3.v3
+	pkgrel = 4.v3
 	url = https://www.zlib.net/
 	arch = x86_64
 	license = spdx:Zlib
