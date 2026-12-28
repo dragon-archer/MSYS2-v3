@@ -23,7 +23,11 @@ if [[ ${vendored} == true ]]; then
     recipe="${repo_root}/${pkgbase}"
 fi
 
-cp -a "${recipe}/." "${build_dir}/"
+if [[ ${mode} == srcinfo && ${MAKEPKG_LINT_PKGBUILD:-0} == 0 ]]; then
+    cp -- "${recipe}/PKGBUILD" "${build_dir}/"
+else
+    cp -a "${recipe}/." "${build_dir}/"
+fi
 cd "${build_dir}"
 
 if [[ ${mode} == build ]]; then
@@ -32,6 +36,10 @@ fi
 cp "${repo_root}/.github/scripts/package-overrides.sh" v3-overrides.sh
 printf '\nsource "${startdir}/v3-overrides.sh"\n' >> PKGBUILD
 if [[ ${mode} == srcinfo ]]; then
+    if [[ ${MSYSTEM} != MSYS ]]; then
+        source "${repo_root}/pacman/makepkg_mingw.d.${MSYSTEM,,}.conf"
+        export MINGW_PREFIX MINGW_PACKAGE_PREFIX MINGW_CHOST
+    fi
     if [[ ${MAKEPKG_LINT_PKGBUILD:-0} == 0 ]]; then
         printf 'lint_pkgbuild() { :; }\n' >> PKGBUILD
     fi

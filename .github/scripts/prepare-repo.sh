@@ -23,13 +23,14 @@ if [[ ${#packages[@]} -eq 0 ]]; then
     exit 1
 fi
 
-for srcinfo in "${artifacts}"/*.SRCINFO "${artifacts}"/*/*.SRCINFO; do
-    cached="${index}/${srcinfo##*/}"
+for srcinfo in "${artifacts}"/*/*.SRCINFO "${artifacts}"/*/*/*.SRCINFO; do
+    directory=${srcinfo%/*}
+    cached="${index}/${directory##*/}/${srcinfo##*/}"
     if [[ -e "${cached}" ]]; then
-        printf 'Duplicate SRCINFO: %s\n' "${srcinfo##*/}" >&2
+        printf 'Duplicate SRCINFO: %s\n' "${cached}" >&2
         exit 1
     fi
-    cp -- "${srcinfo}" "${cached}"
+    install -Dm644 -- "${srcinfo}" "${cached}"
 done
 
 repo_index="repo-index/${PACMAN_REPO}"

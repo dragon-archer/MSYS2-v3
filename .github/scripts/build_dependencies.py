@@ -100,16 +100,24 @@ class Index:
 
 
 def build_graph(packages, available, planned):
+    owners = {}
+    binaries = {}
+    for build, outputs in planned.items():
+        for pkg in outputs:
+            if pkg.name in owners:
+                raise ValueError(f"Duplicate planned binary: {pkg.name}")
+            owners[pkg.name] = build
+            binaries[pkg.name] = pkg
+
     installed = Index(available)
-    future = Index(available | planned)
-    graph = {base: set() for base in packages}
+    future = Index(available | binaries)
+    graph = {build: set() for build in packages}
     reasons = {}
-    for base, entry in packages.items():
+    for build, entry in packages.items():
         todo = []
-        for pkg in planned.values():
-            if pkg.base == base:
-                todo.extend((dep, "depends", (pkg.name,)) for dep in sorted(pkg.depends))
-                todo.extend((dep, "makedepends", (pkg.name,)) for dep in sorted(pkg.makedepends))
+        for pkg in planned[build]:
+            todo.extend((dep, "depends", (pkg.name,)) for dep in sorted(pkg.depends))
+            todo.extend((dep, "makedepends", (pkg.name,)) for dep in sorted(pkg.makedepends))
         visited = set()
         while todo:
             dep, kind, path = todo.pop()
@@ -118,16 +126,17 @@ def build_graph(packages, available, planned):
                 new = future.resolve(dep) if kind or old is None else None
             except ValueError as exc:
                 raise ValueError(f"{' -> '.join(path)}: {exc}") from exc
-            if new and new.name in planned:
-                if new.base == base:
+            if new and new.name in owners:
+                owner = owners[new.name]
+                if owner == build:
                     if kind == "depends":  # Sibling output of the same build.
                         continue
-                elif old is None or new.base not in entry["optional_deps"]:
-                    graph[base].add(new.base)
+                elif old is None or new.base not in entry.optional_deps:
+                    graph[build].add(owner)
                     reason = (*path, dep)
                     if dep != new.name:
                         reason += (new.name,)
-                    reasons.setdefault((base, new.base), reason)
+                    reasons.setdefault((build, owner), reason)
                     continue
             if old is None:
                 raise ValueError(f"Unsatisfied dependency: {' -> '.join((*path, dep))}")

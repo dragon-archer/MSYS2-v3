@@ -4,7 +4,7 @@ set -euo pipefail
 gh release upload "${RELEASE_TAG}" publish/assets/* --repo "${PUBLISH_REPO}"
 gh release upload "${RELEASE_TAG}" "publish/index/${PACMAN_REPO}".{files,db} --repo "${PUBLISH_REPO}" --clobber
 indexes=(publish/index/*)
-cp -- "${indexes[@]}" repo-index/
+cp -R -- "${indexes[@]}" repo-index/
 cd repo-index
 git add -- "${indexes[@]##*/}"
 git -c user.name='github-actions[bot]' \

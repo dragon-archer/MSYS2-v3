@@ -154,7 +154,7 @@ jobs:
           name: pkg-${{ matrix.name }}
           path: |
             artifacts/packages/*.pkg.tar.zst
-            artifacts/packages/*.SRCINFO
+            artifacts/packages/*/*.SRCINFO
           if-no-files-found: error
           compression-level: 0
 
