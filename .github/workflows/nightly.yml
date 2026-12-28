@@ -191,7 +191,7 @@ jobs:
       - name: Prepare pacman indexes
         run: |
           sudo apt-get update
-          sudo apt-get install -y pacman-package-manager makepkg libarchive-tools
+          sudo apt-get install -y pacman-package-manager makepkg libarchive-tools zstd
           bash .github/scripts/prepare-repo.sh package-artifacts publish
 
       - name: Upload assets and publish indexes

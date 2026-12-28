@@ -28,7 +28,7 @@ for task in "${!tasks[@]}"; do
     fi
 
     archives=("${archives[@]/#"$work"/"$packages"}")
-    repo-add "${packages}/${queue_repo}.db.tar.gz" "${archives[@]}"
+    repo-add "${packages}/${queue_repo}.db.tar.zst" "${archives[@]}"
     if (( task == 0 )); then
         sed -i "1i [${queue_repo}]\nServer = file://${packages}\nSigLevel = Never\n" /etc/pacman.conf
     fi
