@@ -29,13 +29,15 @@ msys2:
   zstd:
 
 mingw:
+  mingw-w64-bzip2:
   mingw-w64-crt:
   mingw-w64-winpthreads:
+  mingw-w64-zlib:
+  mingw-w64-zstd:
 
 ucrt64:
   mingw-w64-7zip:
   mingw-w64-binutils:
-  mingw-w64-bzip2:
   mingw-w64-ccache:
   mingw-w64-cmake:
   mingw-w64-expat:
@@ -62,7 +64,5 @@ ucrt64:
   mingw-w64-upx:
   mingw-w64-xxhash:
   mingw-w64-xz:
-  mingw-w64-zlib:
-  mingw-w64-zstd:
 
 clang64: {}
