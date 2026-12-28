@@ -21,6 +21,7 @@ permissions:
   contents: read
 
 env:
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
   PUBLISH_REPO: ${{ github.repository }}
   REPO_BRANCH: repo
   RELEASE_TAG: nightly
@@ -146,6 +147,7 @@ jobs:
         shell: msys2 {0}
         env:
           BUILD_QUEUE: ${{ matrix.packages }}
+          PACKAGER: CI (${{ env.RUN_URL }}/job/${{ job.check_run_id }})
         run: bash .github/scripts/build-queue.sh
 
       - uses: actions/upload-artifact@v7
@@ -197,4 +199,5 @@ jobs:
       - name: Upload assets and publish indexes
         env:
           GH_TOKEN: ${{ github.token }}
+          CI_JOB: CI (${{ env.RUN_URL }}/job/${{ job.check_run_id }})
         run: bash .github/scripts/publish-repo.sh

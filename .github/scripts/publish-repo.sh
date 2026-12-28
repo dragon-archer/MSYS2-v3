@@ -9,5 +9,5 @@ cd repo-index
 git add -- "${indexes[@]##*/}"
 git -c user.name='github-actions[bot]' \
     -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-    commit -m "Publish packages from ${GITHUB_SHA} (run ${GITHUB_RUN_ID}/${GITHUB_RUN_ATTEMPT})"
+    commit -m "Publish packages from ${GITHUB_SHA}" -m "${CI_JOB}"
 git push origin "HEAD:refs/heads/${REPO_BRANCH}"
