@@ -31,6 +31,9 @@ msys2:
 mingw:
   mingw-w64-bzip2:
   mingw-w64-crt:
+  mingw-w64-libc++:
+  mingw-w64-llvm:
+    optional_deps: [mingw-w64-libc++]
   mingw-w64-winpthreads:
   mingw-w64-zlib:
   mingw-w64-zstd:
@@ -50,9 +53,6 @@ ucrt64:
   mingw-w64-isl:
   mingw-w64-libarchive:
   mingw-w64-libb2:
-  mingw-w64-libc++:
-  mingw-w64-llvm:
-    optional_deps: [mingw-w64-libc++]
   mingw-w64-lz4:
   mingw-w64-meson:
   mingw-w64-mpc:
