@@ -1,0 +1,15 @@
+pkgbase = mingw-w64-lz4
+	pkgdesc = Very fast lossless compression algorithm (mingw-w64)
+	pkgver = 1.12.0
+	pkgrel = 1.v3
+	url = https://lz4.github.io/lz4/
+	arch = x86_64
+	license = spdx:BSD-2-Clause AND GPL-2.0-or-later
+	checkdepends = diffutils
+	makedepends = mingw-w64-clang-x86_64-cc
+	makedepends = mingw-w64-clang-x86_64-cmake
+	makedepends = mingw-w64-clang-x86_64-ninja
+	source = https://github.com/lz4/lz4/archive/v1.12.0/lz4-1.12.0.tar.gz
+	sha256sums = 90da509d3f0e5d4c6457ab1046a32c986a8e0785ab899086df1cffbcc2220954
+
+pkgname = mingw-w64-clang-x86_64-lz4
