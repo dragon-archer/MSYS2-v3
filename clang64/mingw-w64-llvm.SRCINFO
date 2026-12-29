@@ -1,7 +1,7 @@
 pkgbase = mingw-w64-llvm
 	pkgdesc = C language family frontend for LLVM (mingw-w64)
 	pkgver = 23.1.8
-	pkgrel = 1.v3
+	pkgrel = 2.v3
 	url = https://llvm.org/
 	arch = x86_64
 	groups = mingw-w64-clang-x86_64-toolchain
@@ -45,8 +45,6 @@ pkgname = mingw-w64-clang-x86_64-llvm
 pkgname = mingw-w64-clang-x86_64-llvm-tools
 	pkgdesc = Low Level Virtual Machine - Tools (mingw-w64)
 	depends = mingw-w64-clang-x86_64-llvm-libs=23.1.8
-	depends = mingw-w64-clang-x86_64-lld=23.1.8
-	provides = mingw-w64-clang-x86_64-binutils
 	conflicts = mingw-w64-clang-x86_64-llvm<20.1.5-2
 
 pkgname = mingw-w64-clang-x86_64-llvm-libs
@@ -101,7 +99,7 @@ pkgname = mingw-w64-clang-x86_64-gcc-compat
 	pkgdesc = GCC compatibility aliases for Clang (mingw-w64)
 	url = https://clang.llvm.org/
 	groups = 
-	depends = mingw-w64-clang-x86_64-clang=23.1.8-1.v3
+	depends = mingw-w64-clang-x86_64-clang=23.1.8-2.v3
 	provides = mingw-w64-clang-x86_64-gcc
 	conflicts = mingw-w64-clang-x86_64-gcc
 
