@@ -36,7 +36,6 @@ mingw:
   mingw-w64-cmake:
   mingw-w64-crt:
   mingw-w64-expat:
-  mingw-w64-git:
   mingw-w64-gmp:
   mingw-w64-isl:
   mingw-w64-libarchive:
@@ -64,5 +63,6 @@ ucrt64:
     vendored: true
     # GCC is generally updated more frequently than mingw-w64
     optional_deps: [mingw-w64-crt, mingw-w64-winpthreads]
+  mingw-w64-git:
 
 clang64: {}
