@@ -6,7 +6,7 @@
 # Contributor: Kirill Müller <krlmlr@mailbox.org>
 # Contributor: dragon-archer <dragon-archer@outlook.com>
 
-if [[ ${CARCH} != i686 ]]; then
+if [[ ${MSYSTEM} != MINGW* ]]; then
   _enable_ada=yes
   _enable_doc=yes
   _enable_fortran=yes
@@ -20,7 +20,11 @@ else
   _enable_ada=no
   _enable_doc=no
   _enable_fortran=no
-  _enable_gdb=no
+  if [[ ${CARCH} == i686 ]]; then
+    _enable_gdb=no
+  else
+    _enable_gdb=yes
+  fi
   _enable_jit=no
   _enable_lto=yes
   _enable_objc=no
@@ -53,7 +57,7 @@ pkgname=(
 )
 _pkgver=17.0.0
 _rc=""
-_snapshot=20261220
+_snapshot=20261227
 if [[ -z ${_rc} && -z ${_snapshot} ]]; then
   pkgver=${_pkgver}
   _sourcedir=gcc-${pkgver}
@@ -100,7 +104,7 @@ source=(
   1000-MSYS2-Set-STANDARD_STARTFILE_PREFIX_1-to-lib.patch
   3001-fix-codeview-crashes.patch
 )
-sha256sums=('ddd3acc4d057f18f60c41df0c89af6c3ce8dfc8176baeef478b8b79c061acf20'
+sha256sums=('c9f9fbe250e2499b690253183d501ba150966175323c95bf509b65d0484d738e'
             'bce81824fc89e5e62cca350de4c17a27e27a18a1a1ad5ca3492aec1fc5af3234'
             '3fc35067823f87e48dd3bfd265e7593000dc110fa9ad5f16c81b896765fc897a'
             'e98805ead7d78ee2a92f237894c4b2b7ddc1688e1b517d8c04f28d440202e40f'
@@ -206,11 +210,11 @@ build() {
     _languages+=",jit"
   fi
 
-  # so libgomp DLL gets built despide static libdl
+  # so libgomp DLL gets built despite static libdl
   export lt_cv_deplibs_check_method='pass_all'
 
   # local-prefix and native-system-header-dir will be prefixed with sysroot, so don't add ${MINGW_PREFIX} here.
-  # --with-build-sysroot has to be an Windows path because it's used by gnatlink.exe, which launch xgcc.exe
+  # --with-build-sysroot has to be a Windows path because it's used by gnatlink.exe, which launches xgcc.exe
   # with `System.OS_Lib.Spawn` which doesn't convert paths.
   ../${_sourcedir}/configure \
     --prefix=${MINGW_PREFIX} \
