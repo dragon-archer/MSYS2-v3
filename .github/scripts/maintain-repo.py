@@ -16,7 +16,7 @@ import yaml
 
 KEEP_VERSIONS = 3
 ASSET_LIMIT = 1000
-WRITE_INTERVAL = 1  # seconds between GitHub asset mutations
+WRITE_INTERVAL = 0.5  # seconds between GitHub asset mutations
 
 REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "dragon-archer/MSYS2-v3")
 NIGHTLY = os.environ.get("RELEASE_TAG", "nightly")
@@ -127,7 +127,6 @@ def copy_asset(asset, upload):
         ).json()
         if metadata(result) != metadata(asset):
             raise ValueError(f"Copy differs from source: {name}")
-    time.sleep(WRITE_INTERVAL)
 
 
 def snapshot(files):
