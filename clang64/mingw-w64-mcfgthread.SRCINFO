@@ -1,0 +1,18 @@
+pkgbase = mingw-w64-mcfgthread
+	pkgdesc = An efficient gthread implementation, providing C++11 threading support (mingw-w64)
+	pkgver = 2.5.2
+	pkgrel = 1.v3
+	url = https://github.com/lhmouse/mcfgthread
+	arch = x86_64
+	license = spdx:LGPL-3.0-or-later WITH GCC-exception-3.1
+	makedepends = mingw-w64-clang-x86_64-cc
+	makedepends = mingw-w64-clang-x86_64-meson
+	source = https://github.com/lhmouse/mcfgthread/archive/refs/tags/v2.5-ga.2.tar.gz
+	sha256sums = 7d7b78d21e9680eec939c01fe6c28ba5b86e0922009947d2530f34c9cef98796
+
+pkgname = mingw-w64-clang-x86_64-mcfgthread
+	pkgdesc = An efficient gthread implementation, providing C++11 threading support (mingw-w64) (devel)
+	depends = mingw-w64-clang-x86_64-mcfgthread-libs=2.5.2
+
+pkgname = mingw-w64-clang-x86_64-mcfgthread-libs
+	pkgdesc = An efficient gthread implementation, providing C++11 threading support (mingw-w64) (libs)
