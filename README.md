@@ -52,7 +52,7 @@ To revert to official MSYS2 packages, remove or comment out the `[x86-64-v3]` se
 - [`.github/workflows/nightly.yml`](.github/workflows/nightly.yml): Runs on pushes to `main`, pull requests, manual dispatch, and every 8 hours:
   1. **Plan** (`ubuntu-latest`): Compares upstream and vendored `.SRCINFO` files against the `repo` branch, skips up-to-date packages, and groups remaining packages into topologically sorted build queues.
   2. **Build** (`windows-latest`): Applies [`.github/scripts/package-overrides.sh`](.github/scripts/package-overrides.sh) (`pkgrel+=.v3...`, `arch=('x86_64')`) and builds each queue in MSYS2, feeding earlier outputs in a queue into a local repository for downstream packages.
-  3. **Publish** (`ubuntu-latest`, `main` only): Uploads new package archives to the `nightly` release, updates the databases, and commits the databases and `.SRCINFO` files to the `repo` branch.
+  3. **Publish** (`ubuntu-latest`, `main` only): Uploads new package archives to the `nightly` release, updates the databases, and commits the databases, `.SRCINFO` files, and `assets.yaml` to the `repo` branch. The manifest records the size and SHA-256 of every `nightly` asset, including older packages and both databases.
 
 ### Manual Workflow Runs
 

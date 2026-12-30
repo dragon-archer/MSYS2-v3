@@ -1,0 +1,61 @@
+name: Maintain package repository
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Repository maintenance operation
+        type: choice
+        default: preview-prune
+        options:
+          - preview-prune
+          - prune
+
+permissions:
+  contents: read
+
+jobs:
+  maintain:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: repository-write
+      queue: max
+    permissions:
+      contents: write
+    env:
+      REPO_BRANCH: repo
+      RELEASE_TAG: nightly
+      PACMAN_REPO: x86-64-v3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.REPO_BRANCH }}
+          path: repo-index
+
+      - name: Install maintenance tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pacman-package-manager libarchive-tools python3-requests python3-yaml
+
+      - name: ${{ inputs.operation }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPERATION: ${{ inputs.operation }}
+        run: python3 -u .github/scripts/maintain-repo.py "$OPERATION"
+
+      - name: Record pruned assets
+        if: inputs.operation == 'prune'
+        working-directory: repo-index
+        run: |
+          if git diff --quiet -- assets.yaml; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Prune packages from ${RELEASE_TAG}" -m "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" -- assets.yaml
+          git push origin "HEAD:refs/heads/${REPO_BRANCH}"
