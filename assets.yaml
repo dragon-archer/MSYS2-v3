@@ -72,7 +72,9 @@ liblz4-1.12.0-1.v3-x86_64.pkg.tar.zst: {size: 102230, sha256: 0cc1337af2f5a41218
 liblz4-devel-1.11.1-1.v3-x86_64.pkg.tar.zst: {size: 128766, sha256: abe331686676cb2cb4c8012de00c7a7df0a2bdc25d612c899f1c799bf746e2df}
 liblz4-devel-1.12.0-1.v3-x86_64.pkg.tar.zst: {size: 134991, sha256: 51a9c103379de7b069cdb4edec8c426e74347b8e8825f8e251537affea488cea}
 liblzma-5.8.5-1.v3-x86_64.pkg.tar.zst: {size: 103606, sha256: 8f6f63505147a051184833aff8e219990884683a3043064c27b74d8b9fa7f502}
+liblzma-5.8.5-2.v3-x86_64.pkg.tar.zst: {size: 91348, sha256: c5cbe4e1b6300ffc98b82608cd9d65ba5fe0d0041e9e5fdb6f7c368dd2b6569a}
 liblzma-devel-5.8.5-1.v3-x86_64.pkg.tar.zst: {size: 179833, sha256: 3caa16e5fe789819e43720d8c684311669a7ea5d5229bf6e6fb2f2dbbbd6c951}
+liblzma-devel-5.8.5-2.v3-x86_64.pkg.tar.zst: {size: 153475, sha256: 44d75867f1132a0982c6c074e3f3c8fabf2cb63c6d4aec872f58838ed44e7f4f}
 libopenssl-4.1.1-2.v3-x86_64.pkg.tar.zst: {size: 2730048, sha256: d880a6fe9669dc69a35872b749217b0b21b716929c10a82255f5b6fae117affa}
 libpcre2_16-10.50-1.v3-x86_64.pkg.tar.zst: {size: 140267, sha256: 2a53e35ba5d1306d4d6cdb75fed8474b66d0a268baf59cea0c2be988fb4f89d7}
 libpcre2_32-10.50-1.v3-x86_64.pkg.tar.zst: {size: 132824, sha256: 279008af5732c1667a39e37115ea30937cae95884b6d041e8dd046ea8971fd20}
@@ -111,6 +113,7 @@ mingw-w64-clang-x86_64-cmake-gui-4.5.2-1.v3-x86_64.pkg.tar.zst: {size: 4229493, 
 mingw-w64-clang-x86_64-compiler-rt-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 819708, sha256: f70cb6dd3099627ae4ea09c716932112cab88d4d059b32d364bdf2c944343754}
 mingw-w64-clang-x86_64-compiler-rt-23.1.8-2.v3-x86_64.pkg.tar.zst: {size: 819830, sha256: 8ac17adf2dad755fd95e1197ae73c0649d531d0f77498ea07725c6c9f4bfc180}
 mingw-w64-clang-x86_64-crt-14.0.0.r861.g1ab7bf398-1.v3-x86_64.pkg.tar.zst: {size: 2941612, sha256: ff79f9ff36f878229156879c3b86a76c5d5aa064e3bef72b50087c18d61f72a1}
+mingw-w64-clang-x86_64-crt-14.0.0.r871.g9340806a5-1.v3-x86_64.pkg.tar.zst: {size: 2940122, sha256: ab41ae7d95a7858a04e96823a603bcdd84dd36546317463341eaa7cf38caf22e}
 mingw-w64-clang-x86_64-expat-2.11.0-1.v3-x86_64.pkg.tar.zst: {size: 201241, sha256: cd8f21965a4cf5c90e7f1b3ee71d48be0a1849861a7859e6d03e035df043b8a3}
 mingw-w64-clang-x86_64-gcc-compat-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 53914, sha256: bb5f93413e18d1256fed69cbbdc89f0a574f927cd2d2ab9d48d8ecc1e4e9991c}
 mingw-w64-clang-x86_64-gcc-compat-23.1.8-2.v3-x86_64.pkg.tar.zst: {size: 53893, sha256: 01d5a798acfe7ba766011fbb656a42753367902c386c60d806f2a1dca7f42efe}
@@ -122,6 +125,7 @@ mingw-w64-clang-x86_64-libc++-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 1783246, sh
 mingw-w64-clang-x86_64-libc++-runtime-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 463259, sha256: b6f28bc2c2b5dfc5c8229073ab3f61b60cfa7b9636eb87a5b2343d709fb04dea}
 mingw-w64-clang-x86_64-libunwind-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 64076, sha256: f16c53f11086a8f6ac51ce0d152f28d0889070328effbe1ab2d87357488b684c}
 mingw-w64-clang-x86_64-libwinpthread-14.0.0.r861.g1ab7bf398-1.v3-x86_64.pkg.tar.zst: {size: 34905, sha256: 6dc6cca93b3e869f333f0e9f0bbf680d88115275dca3c39e80b144b12faa8ec5}
+mingw-w64-clang-x86_64-libwinpthread-14.0.0.r871.g9340806a5-1.v3-x86_64.pkg.tar.zst: {size: 34808, sha256: 09aa4f7b5b4d581055943788bf0916763d8baf060b00d6c136c5135badb5ef9e}
 mingw-w64-clang-x86_64-lld-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 3065688, sha256: 1c5eb3e3f4bb226eba82fbce5d380df1413df1ad0719bc82a8f3534ec9a61bf4}
 mingw-w64-clang-x86_64-lld-23.1.8-2.v3-x86_64.pkg.tar.zst: {size: 3066565, sha256: 9e8bdb40e39af144b5835127b982426f2c4056a24547a7dc6df004e59bd8a3d9}
 mingw-w64-clang-x86_64-llvm-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 61330349, sha256: a296e633ffc5dbaed199a83002e05248702506f5a1019b72c99f207ecbc0b24d}
@@ -144,6 +148,7 @@ mingw-w64-clang-x86_64-sqlite-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 3003752, sh
 mingw-w64-clang-x86_64-sqlite-docs-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 5696786, sha256: 69966ba8f0a582ea21dbad17acbb166631181f1ef80e9e3b2b5e5d490597e2fc}
 mingw-w64-clang-x86_64-upx-5.3.1-1.v3-x86_64.pkg.tar.zst: {size: 877984, sha256: bcf0149bbf2d4215c11a8907d75e7aa40d0fb7c7d706112a8c035cb061671e7f}
 mingw-w64-clang-x86_64-winpthreads-14.0.0.r861.g1ab7bf398-1.v3-x86_64.pkg.tar.zst: {size: 43204, sha256: 8a86f3e8a9286c3baa26557d72ae4af725eb908006b49dc16a24d774238580d7}
+mingw-w64-clang-x86_64-winpthreads-14.0.0.r871.g9340806a5-1.v3-x86_64.pkg.tar.zst: {size: 43277, sha256: 6ce171ff3648ddd9f778191d2a3729befe6880ea43e163e518bb7b90fb130953}
 mingw-w64-clang-x86_64-xxhash-0.8.4-1.v3-x86_64.pkg.tar.zst: {size: 133780, sha256: 19db34ebfa3135b2f42b9ba6e65c44c9793e3c8f5004a2299ae505e2b12871df}
 mingw-w64-clang-x86_64-xz-5.8.5-1.v3-x86_64.pkg.tar.zst: {size: 1020546, sha256: 1e91b848d4f64bfa05dcbac715d171f35d0bcbffce50a521938cccd6358b3a2e}
 mingw-w64-clang-x86_64-zlib-1.4-4.v3-x86_64.pkg.tar.zst: {size: 882464, sha256: 8b4ff8af901750abbdaad32ea3c64a95bcd767e9ecc63b3b665a148d138a8915}
@@ -188,6 +193,7 @@ mingw-w64-ucrt-x86_64-compiler-rt-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 449661,
 mingw-w64-ucrt-x86_64-compiler-rt-23.1.8-2.v3-x86_64.pkg.tar.zst: {size: 449714, sha256: 6094fd6f453ddfb2cccaafdf18ede991ab28c3a0de0755d0e8df948d8b766fed}
 mingw-w64-ucrt-x86_64-crt-14.0.0.r777.g38da246f8-2.v3-x86_64.pkg.tar.zst: {size: 7510457, sha256: 0c40c8f2ad58596984236393e4408d2d678a5852d884ed79806ac45373d0666d}
 mingw-w64-ucrt-x86_64-crt-14.0.0.r861.g1ab7bf398-1.v3-x86_64.pkg.tar.zst: {size: 3510649, sha256: 0a68f41399f56f4ec85b72d46dca77db9e81dae52fc909282ef88909665a929f}
+mingw-w64-ucrt-x86_64-crt-14.0.0.r871.g9340806a5-1.v3-x86_64.pkg.tar.zst: {size: 3516470, sha256: 8d0f88ea767ebac456be5fa0e083cb1396b390224a812c54879b8da0944240d8}
 mingw-w64-ucrt-x86_64-expat-2.11.0-1.v3-x86_64.pkg.tar.zst: {size: 243158, sha256: c3ae8ab14057d736002c11a9d24d95a7436563e1a8061ac989360557f553012d}
 mingw-w64-ucrt-x86_64-gcc-17.0.0+20261213-1.v3-x86_64.pkg.tar.zst: {size: 30745923, sha256: f4106b7bcce6a4ad472a71abaa425063c105f067a47ae39398bfe4ad1c40874c}
 mingw-w64-ucrt-x86_64-gcc-17.0.0+20261220-1.v3-x86_64.pkg.tar.zst: {size: 30577505, sha256: 74f427cc7099a948c5d254656c0a639fba19512863ee2fdf44eaad184473e179}
@@ -260,6 +266,7 @@ mingw-w64-ucrt-x86_64-libunwind-23.1.7-1.v3-x86_64.pkg.tar.zst: {size: 80698, sh
 mingw-w64-ucrt-x86_64-libunwind-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 66778, sha256: 22b2f7d0ca905a4af0c99554bfcfe562f88bd030df14383e9efbb7ae2bfd076e}
 mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r777.g38da246f8-2.v3-x86_64.pkg.tar.zst: {size: 39445, sha256: 3c1f504ba5c3862d703d2e8a3a9b2aef582beba4f9a28f77ddbb7a953e89a42c}
 mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r861.g1ab7bf398-1.v3-x86_64.pkg.tar.zst: {size: 33663, sha256: 4b55dad55d82923476f98442adebb8bd7320065445c060e9c34f6ade8f7148af}
+mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r871.g9340806a5-1.v3-x86_64.pkg.tar.zst: {size: 33808, sha256: d88361c944fffde7af4f03db2d8d77f24912d5d96c43c19aaf56c98c4efdb6b8}
 mingw-w64-ucrt-x86_64-lld-23.1.7-1.v3-x86_64.pkg.tar.zst: {size: 12983757, sha256: 495acf9deedc2d48738554900ce5056f25529bac2e350d4ebaf9f8e67c2ceb3f}
 mingw-w64-ucrt-x86_64-lld-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 2994014, sha256: cef51ae9fc67766e22c7f67440ccbbffaa870edd080d0c231b7562e7a625cb3e}
 mingw-w64-ucrt-x86_64-lld-23.1.8-2.v3-x86_64.pkg.tar.zst: {size: 2992051, sha256: d837c54bbc5bf438509ef68d4d2c72890acd27e57f625fb4bb8889c9952e3f4d}
@@ -299,6 +306,7 @@ mingw-w64-ucrt-x86_64-sqlite-docs-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 8720836
 mingw-w64-ucrt-x86_64-upx-5.3.1-1.v3-x86_64.pkg.tar.zst: {size: 1096195, sha256: 798c48d0988f24729493c00f2b4a893898a7951957acae38338fc54da4e65907}
 mingw-w64-ucrt-x86_64-winpthreads-14.0.0.r777.g38da246f8-2.v3-x86_64.pkg.tar.zst: {size: 56155, sha256: ace593eec5a89e7dd48121305216bb20ed35ebed39f1dc78f7d85adf7866017e}
 mingw-w64-ucrt-x86_64-winpthreads-14.0.0.r861.g1ab7bf398-1.v3-x86_64.pkg.tar.zst: {size: 45737, sha256: 92dbbe5d45dde84bc5cb6c326e4534e2b53f51e34dfd84af91701bc7f0981a33}
+mingw-w64-ucrt-x86_64-winpthreads-14.0.0.r871.g9340806a5-1.v3-x86_64.pkg.tar.zst: {size: 45686, sha256: 4c94abdeac9ae15a404d040505dc53e708009ff5d167d143108b1dfad27432d6}
 mingw-w64-ucrt-x86_64-xxhash-0.8.4-1.v3-x86_64.pkg.tar.zst: {size: 145296, sha256: 8810690ec7ab5a3ad20b48aebc2dd7d7b16e89b94e53ef42c09122b65b6e2029}
 mingw-w64-ucrt-x86_64-xz-5.8.5-1.v3-x86_64.pkg.tar.zst: {size: 1134795, sha256: 34983fb68aa5782b8abee6c8170024eb69a51304934e5b833c5fdbf4b8998f65}
 mingw-w64-ucrt-x86_64-zlib-1.4-3.v3-x86_64.pkg.tar.zst: {size: 925747, sha256: 87d272ceabf9252489a1e56ae73bb0a399aa17ae105b22538c8752949cd39aa2}
@@ -335,10 +343,11 @@ sqlite-extensions-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 331992, sha256: d48ab73
 sqlite-extensions-3.55.0-2.v3-x86_64.pkg.tar.zst: {size: 331512, sha256: 96e899c311b19b362fa6b0029d674650adaf9b2cbb24fb5e64451e01d72e9af4}
 tcl-sqlite-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 816519, sha256: 959a42f324aaff79b8150ee170341d208308cb25716d8330e43e52cbf4325b97}
 tcl-sqlite-3.55.0-2.v3-x86_64.pkg.tar.zst: {size: 816843, sha256: aed46839ccf2e1c3d353f814c7f71f5d019c12c6fc68fa93f099fdef3dd1ce18}
-x86-64-v3.db: {size: 31468, sha256: 2a544fe50c02368dd67bd3308289fd062981111b19b4d4c88e4b1865611bcaa1}
-x86-64-v3.files: {size: 640660, sha256: 6c0daba913e897b361c848088787808b5fbe48edb8865312baa3319c3e8bcf18}
+x86-64-v3.db: {size: 31565, sha256: fc78ba239f52e235a666ce1cb67011269ba2877179b1a28c6611d14623f38279}
+x86-64-v3.files: {size: 641576, sha256: 7fb1bd8fff2ddf8d4085453932c27e28893b5ccc04fc78c111955b46aeebd862}
 xxhash-0.8.4-1.v3-x86_64.pkg.tar.zst: {size: 42568, sha256: ae064d303ff1228df2605e493d7d431fdecc174762aff300a51ffc50305f917d}
 xz-5.8.5-1.v3-x86_64.pkg.tar.zst: {size: 916356, sha256: 7b64a7f7ed52eccf6fa514c3fa53bdb44477402b9dc1e4aeeebb33e68fa4ff45}
+xz-5.8.5-2.v3-x86_64.pkg.tar.zst: {size: 837507, sha256: 602c5718bd535f6f925ed79e5128640160598c789992bd45903f94ea2d0f3a02}
 zlib-1.4-1.v3-x86_64.pkg.tar.zst: {size: 59864, sha256: f4a3c59e022058477627b4348f4e6447c7c4cb670597e962ddb1f5d350b9d543}
 zlib-devel-1.4-1.v3-x86_64.pkg.tar.zst: {size: 98159, sha256: f6d253bd8c39b5df4561870713b517f7cab7ec82fbbc6679dd45b2806da093b4}
 zstd-1.6.0-1.v3-x86_64.pkg.tar.zst: {size: 109758, sha256: e984a53c16bc14d425a75629c47bff173b120d93122be28240660c14bb1f7d21}
