@@ -1,25 +1,26 @@
 pkgbase = python
 	pkgdesc = Next generation of the python high-level scripting language
 	pkgver = 3.15.3
-	pkgrel = 2.v3
+	pkgrel = 3.v3
 	url = https://www.python.org/
 	arch = x86_64
 	license = spdx:Python-2.0
+	makedepends = autoconf-archive
+	makedepends = autotools
+	makedepends = gcc
+	makedepends = gettext-devel
+	makedepends = git
 	makedepends = libbz2-devel
 	makedepends = libexpat-devel
-	makedepends = mpdecimal-devel
-	makedepends = libsqlite-devel
 	makedepends = libffi-devel
-	makedepends = ncurses-devel
-	makedepends = libreadline-devel
 	makedepends = liblzma-devel
+	makedepends = libreadline-devel
+	makedepends = libsqlite-devel
+	makedepends = libzstd-devel
+	makedepends = mpdecimal-devel
+	makedepends = ncurses-devel
 	makedepends = openssl-devel
 	makedepends = zlib-devel
-	makedepends = libzstd-devel
-	makedepends = autotools
-	makedepends = autoconf-archive
-	makedepends = gcc
-	makedepends = git
 	source = https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tar.xz
 	source = 003-3.4-select-cygwin.patch
 	source = 005-3.7-ctypes-msys.patch
@@ -63,17 +64,28 @@ pkgname = python
 	depends = libbz2
 	depends = libexpat
 	depends = libffi
+	depends = libintl
 	depends = liblzma
-	depends = mpdecimal
-	depends = ncurses
 	depends = libopenssl
 	depends = libreadline
 	depends = libsqlite
-	depends = zlib
 	depends = libzstd
+	depends = mpdecimal
+	depends = ncurses
+	depends = zlib
+	optdepends = libpython-devel: for building Python extensions
+	optdepends = libpython-testsuite: for running the CPython regression test suite
 	provides = python3
 	replaces = python3
 
-pkgname = python-devel
-	pkgdesc = Python headers and dev dependencies
-	depends = python=3.15.3
+pkgname = libpython-devel
+	pkgdesc = Python headers, import libraries and development tools
+	depends = python=3.15.3-3.v3
+	depends = gettext-devel
+	provides = python-devel=3.15.3-3.v3
+	conflicts = python-devel
+	replaces = python-devel
+
+pkgname = libpython-testsuite
+	pkgdesc = Regression test suite for the Python interpreter and standard library
+	depends = libpython-devel=3.15.3-3.v3

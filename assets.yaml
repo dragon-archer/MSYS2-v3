@@ -80,6 +80,8 @@ libpcre2_16-10.50-1.v3-x86_64.pkg.tar.zst: {size: 140267, sha256: 2a53e35ba5d130
 libpcre2_32-10.50-1.v3-x86_64.pkg.tar.zst: {size: 132824, sha256: 279008af5732c1667a39e37115ea30937cae95884b6d041e8dd046ea8971fd20}
 libpcre2_8-10.50-1.v3-x86_64.pkg.tar.zst: {size: 145051, sha256: c63bc6b36ab67e5364b4ed5d52ddce8f860c1cd0883994b46b59689a71a46e49}
 libpcre2posix-10.50-1.v3-x86_64.pkg.tar.zst: {size: 5812, sha256: 788055d2eb73aacaa6858f6cf3cc324b838eda7a38a407ae8f4640f1ea6f3d94}
+libpython-devel-3.15.3-3.v3-x86_64.pkg.tar.zst: {size: 519656, sha256: 7251a4f13db2ee8d9694fe0c0d2b5214ea006c4a0ac4811e987df06d271e47e2}
+libpython-testsuite-3.15.3-3.v3-x86_64.pkg.tar.zst: {size: 16162298, sha256: 3aa51024e52bc691acd41cbc57f71176d3a9a2d988ab0ecedddb5b549064326c}
 libsqlite-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 782323, sha256: d089542fad399a2ff8f6586fb9313bf27a0fd05645754ff0f85a6d4c0301e9ff}
 libsqlite-3.55.0-2.v3-x86_64.pkg.tar.zst: {size: 782403, sha256: eeff3ce51ce5420adfa3876fe7134983422fe3a9dbcb1b3afaec28ff48bdbd94}
 libsqlite-devel-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 979665, sha256: fbd683a04ba6b37a523d4255538f14096812009f50f351a9d46bb2c94494b150}
@@ -123,6 +125,7 @@ mingw-w64-clang-x86_64-libarchive-3.8.12-1.v3-x86_64.pkg.tar.zst: {size: 2224391
 mingw-w64-clang-x86_64-libb2-0.98.1-3.v3-x86_64.pkg.tar.zst: {size: 24052, sha256: 21dd114d1650c05389d43fb6ec368b141f64509f87f98ce705b97976f98ba70a}
 mingw-w64-clang-x86_64-libc++-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 1783246, sha256: 8a904dacbe733fe5682280390d6133120f90ebce473e528589f0bd0e3ea239d8}
 mingw-w64-clang-x86_64-libc++-runtime-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 463259, sha256: b6f28bc2c2b5dfc5c8229073ab3f61b60cfa7b9636eb87a5b2343d709fb04dea}
+mingw-w64-clang-x86_64-libpython-testsuite-3.14.11-2.v3-x86_64.pkg.tar.zst: {size: 15197347, sha256: 4c97bf5fa76eef331f3b6b0c9a92c95f3605df06e6c55083f4f16b5fe8b122f6}
 mingw-w64-clang-x86_64-libunwind-23.1.8-1.v3-x86_64.pkg.tar.zst: {size: 64076, sha256: f16c53f11086a8f6ac51ce0d152f28d0889070328effbe1ab2d87357488b684c}
 mingw-w64-clang-x86_64-libwinpthread-14.0.0.r861.g1ab7bf398-1.v3-x86_64.pkg.tar.zst: {size: 34905, sha256: 6dc6cca93b3e869f333f0e9f0bbf680d88115275dca3c39e80b144b12faa8ec5}
 mingw-w64-clang-x86_64-libwinpthread-14.0.0.r871.g9340806a5-1.v3-x86_64.pkg.tar.zst: {size: 34808, sha256: 09aa4f7b5b4d581055943788bf0916763d8baf060b00d6c136c5135badb5ef9e}
@@ -144,6 +147,7 @@ mingw-w64-clang-x86_64-mpfr-4.2.2-5.v3-x86_64.pkg.tar.zst: {size: 480865, sha256
 mingw-w64-clang-x86_64-openssl-4.1.1-3.v3-x86_64.pkg.tar.zst: {size: 8458417, sha256: c89cab31becc1db8fc3b8ec27f9097c9e088589f9c6bfad1503a1b61068072e5}
 mingw-w64-clang-x86_64-pcre2-10.50-2.v3-x86_64.pkg.tar.zst: {size: 1564776, sha256: fcbc89df1cf6221ebb8c885c0d67c05aed8c8c83cda5ef463a1d7b38591a0be0}
 mingw-w64-clang-x86_64-python-3.14.11-1.v3-x86_64.pkg.tar.zst: {size: 27127339, sha256: c56772f41dd29970d3b530eb13aa38d4f21e7bdd6377085ad0a7ba879b562fb0}
+mingw-w64-clang-x86_64-python-3.14.11-2.v3-x86_64.pkg.tar.zst: {size: 12005512, sha256: d078d27a2d7bc1e786c1e01662a130af424bab4a147add44c708394f400d80cf}
 mingw-w64-clang-x86_64-sqlite-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 3003752, sha256: f33d6214dc66caa61b1d109a5539aa16b6656766ce58ab1861e793d1b69d0854}
 mingw-w64-clang-x86_64-sqlite-docs-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 5696786, sha256: 69966ba8f0a582ea21dbad17acbb166631181f1ef80e9e3b2b5e5d490597e2fc}
 mingw-w64-clang-x86_64-upx-5.3.1-1.v3-x86_64.pkg.tar.zst: {size: 877984, sha256: bcf0149bbf2d4215c11a8907d75e7aa40d0fb7c7d706112a8c035cb061671e7f}
@@ -256,6 +260,7 @@ mingw-w64-ucrt-x86_64-libgomp-17.0.0+20261227-1.v3-x86_64.pkg.tar.zst: {size: 32
 mingw-w64-ucrt-x86_64-libobjc-17.0.0+20261213-1.v3-x86_64.pkg.tar.zst: {size: 86902, sha256: fcb3f34f20185b0c0d165c417d64a96bb41719914ca76758e3c2953d3a41ac84}
 mingw-w64-ucrt-x86_64-libobjc-17.0.0+20261220-1.v3-x86_64.pkg.tar.zst: {size: 86829, sha256: 2986df9218a09ecd7e21f4150913475ce6377f0660e1bda26a106f73b212502f}
 mingw-w64-ucrt-x86_64-libobjc-17.0.0+20261227-1.v3-x86_64.pkg.tar.zst: {size: 86841, sha256: 0d066b7aae63c45ccc63b25eca6e12ab15635677b0dd74746dce612ac59d2744}
+mingw-w64-ucrt-x86_64-libpython-testsuite-3.14.11-2.v3-x86_64.pkg.tar.zst: {size: 15193909, sha256: ab9652fac928724ff215f5487364abfdd6d978d7d3a2d5f2984fd6a042c48681}
 mingw-w64-ucrt-x86_64-libquadmath-17.0.0+20261213-1.v3-x86_64.pkg.tar.zst: {size: 243452, sha256: 97bb08999d2dad2b4c55d64ad306d9e52f000d1d2f4be1063e8fc20dff52bf46}
 mingw-w64-ucrt-x86_64-libquadmath-17.0.0+20261220-1.v3-x86_64.pkg.tar.zst: {size: 243151, sha256: 84c2a8cc093e40ac09f0e3b13e4b69880def230f1a86fb4144eb59da6bfe345f}
 mingw-w64-ucrt-x86_64-libquadmath-17.0.0+20261227-1.v3-x86_64.pkg.tar.zst: {size: 242970, sha256: 30dedef0754050ed6ffc578d0f620a8beae98f85bb2e1ac2656c47afc0c424e7}
@@ -301,6 +306,7 @@ mingw-w64-ucrt-x86_64-pcre2-10.49-2.v3-x86_64.pkg.tar.zst: {size: 2332074, sha25
 mingw-w64-ucrt-x86_64-pcre2-10.50-2.v3-x86_64.pkg.tar.zst: {size: 1551160, sha256: ce9a6e840280c937e703acc12474223c7c6b3444c5b495acf31176480969dae1}
 mingw-w64-ucrt-x86_64-python-3.14.10-4.v3-x86_64.pkg.tar.zst: {size: 35790865, sha256: 72afe21ef4aa3bd13081b1029d21f1f4a2ab38c440e8a6bcea418157af76f5bf}
 mingw-w64-ucrt-x86_64-python-3.14.11-1.v3-x86_64.pkg.tar.zst: {size: 26932863, sha256: 84f515ed14af0892a68db7ce2950ac19c162b6ec922b45ae72ade135d883a49a}
+mingw-w64-ucrt-x86_64-python-3.14.11-2.v3-x86_64.pkg.tar.zst: {size: 11816987, sha256: 43ecad4ff40407db9a4c25deb50a5aa7060ef016c61057f3e4b7d7f5869418e1}
 mingw-w64-ucrt-x86_64-sqlite-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 6622500, sha256: c0870ff78557a5d3ba52e9ea3b96a96ef849b8069c843f4d0a09df44cdc38501}
 mingw-w64-ucrt-x86_64-sqlite-docs-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 8720836, sha256: 1f8877a4226fda2e465864cc42fa2ecbc08046d60747cd9d049788524fd1c911}
 mingw-w64-ucrt-x86_64-upx-5.3.1-1.v3-x86_64.pkg.tar.zst: {size: 1096195, sha256: 798c48d0988f24729493c00f2b4a893898a7951957acae38338fc54da4e65907}
@@ -330,6 +336,7 @@ pcre2-devel-10.50-1.v3-x86_64.pkg.tar.zst: {size: 369796, sha256: 325441e7fa12eb
 python-3.15.2-1.v3-x86_64.pkg.tar.zst: {size: 27995531, sha256: bd2ca4dbabca72055ab9f7891702ea9c0d60b5b2ab14c346801ee79ec1e966d8}
 python-3.15.3-1.v3-x86_64.pkg.tar.zst: {size: 27953262, sha256: 4d609978adf831845c8d085f5051433a4cc997357f2cf71beadbfba531847140}
 python-3.15.3-2.v3-x86_64.pkg.tar.zst: {size: 27931236, sha256: 9f92c731639b03f59d2c104eb238b78bd4cfc1e3cc531ae55c0dd9d800b1af7d}
+python-3.15.3-3.v3-x86_64.pkg.tar.zst: {size: 11420918, sha256: 096eff8944292cbc6f5d15d2f027f2b290c5e6de21c666785ebdf3cc57daefc9}
 python-devel-3.15.2-1.v3-x86_64.pkg.tar.zst: {size: 2442, sha256: faa482be1576845e6762278ce6cd90b9a3779288a0c5530d43ad8e9253bbcc8e}
 python-devel-3.15.3-1.v3-x86_64.pkg.tar.zst: {size: 2123, sha256: 1f388ae65ac9021ca94b70fc6bec374c530379fad5bbcbbdd473c6d3618e85fa}
 python-devel-3.15.3-2.v3-x86_64.pkg.tar.zst: {size: 2178, sha256: 5892113559c7f24e48a536fce7eb007b894504c3a39a0e0bc037ec3e47607513}
@@ -343,8 +350,8 @@ sqlite-extensions-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 331992, sha256: d48ab73
 sqlite-extensions-3.55.0-2.v3-x86_64.pkg.tar.zst: {size: 331512, sha256: 96e899c311b19b362fa6b0029d674650adaf9b2cbb24fb5e64451e01d72e9af4}
 tcl-sqlite-3.55.0-1.v3-x86_64.pkg.tar.zst: {size: 816519, sha256: 959a42f324aaff79b8150ee170341d208308cb25716d8330e43e52cbf4325b97}
 tcl-sqlite-3.55.0-2.v3-x86_64.pkg.tar.zst: {size: 816843, sha256: aed46839ccf2e1c3d353f814c7f71f5d019c12c6fc68fa93f099fdef3dd1ce18}
-x86-64-v3.db: {size: 31565, sha256: fc78ba239f52e235a666ce1cb67011269ba2877179b1a28c6611d14623f38279}
-x86-64-v3.files: {size: 641576, sha256: 7fb1bd8fff2ddf8d4085453932c27e28893b5ccc04fc78c111955b46aeebd862}
+x86-64-v3.db: {size: 32361, sha256: cc8f6a037e9ee22ba1659eaf345da4980e36baea519944e025bade9736777251}
+x86-64-v3.files: {size: 642371, sha256: e08d72cb5b73d36b61b4c04af27a0b32841f40963f5d80d6e2e3e1e1c35bc05a}
 xxhash-0.8.4-1.v3-x86_64.pkg.tar.zst: {size: 42568, sha256: ae064d303ff1228df2605e493d7d431fdecc174762aff300a51ffc50305f917d}
 xz-5.8.5-1.v3-x86_64.pkg.tar.zst: {size: 916356, sha256: 7b64a7f7ed52eccf6fa514c3fa53bdb44477402b9dc1e4aeeebb33e68fa4ff45}
 xz-5.8.5-2.v3-x86_64.pkg.tar.zst: {size: 837507, sha256: 602c5718bd535f6f925ed79e5128640160598c789992bd45903f94ea2d0f3a02}
